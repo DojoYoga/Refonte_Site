@@ -12,33 +12,43 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
         "../css/2-pages/tree.css",
     ]}
 >
-    <div style="position: fixed; top: 30px; left: 30px; z-index: 10000;">
+    <div class="tree-back">
         <a href="methode.html" class="back-link">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
             <span>Retour</span>
         </a>
     </div>
 
-    <div id="ui-controls" style="position: absolute; top: 20px; right: 420px; z-index: 1000; transition: right 0.8s ease;">
-        <button id="toggle-mode" style="padding: 10px 20px; border-radius: 50px; border: 1px solid #ddd; background: white; cursor: pointer; font-family: 'Inter'; font-size: 0.8rem; font-weight: 600;">
-            Mode Focus : OFF
-        </button>
-    </div>
-
     <main class="tree-container" id="main-layout">
-        <section id="tree-canvas">
+        <section id="tree-canvas" aria-label="Arbre interactif">
+            <div class="tree-landscapes" aria-hidden="true">
+                <img data-landscape="racines" class="is-visible" src="../img/arbre/racines.webp" width="1536" height="1024" alt="" fetchpriority="high">
+            </div>
+            <div id="ui-controls">
+                <a class="tree-view-link" href="arbre-panoramique.html">Vue panoramique</a>
+                <button id="toggle-mode" type="button" aria-pressed="false">Mode Focus : OFF</button>
+            </div>
             <div id="nodes-container">
-                <svg id="tree-svg"></svg>
+                <svg id="tree-svg" aria-hidden="true"></svg>
+            </div>
+            <div class="tree-minimap">
+                <p id="tree-minimap-title">Mini-carte</p>
+                <p id="tree-minimap-help" class="tree-minimap-help">Déplacez la vue avec les flèches. Appuyez sur Entrée pour revenir au nœud sélectionné.</p>
+                <svg id="tree-minimap" role="group" tabindex="0" aria-labelledby="tree-minimap-title" aria-describedby="tree-minimap-help">
+                    <rect class="tree-minimap-viewport" />
+                    <path class="tree-minimap-branches" />
+                    <g class="tree-minimap-nodes"></g>
+                </svg>
             </div>
         </section>
 
         <aside class="info-panel">
             <div id="breadcrumb" style="font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 20px;">Racines</div>
             <h2 id="info-title" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px;">Bienvenue</h2>
-            <div style="width: 40px; height: 3px; background: #2c2c2c; margin-bottom: 30px;"></div>
+            <div class="info-panel-rule"></div>
             <p id="info-text" style="line-height: 1.8; color: #444; font-size: 1.1rem;">Cliquez sur une branche pour explorer vos mécanismes intérieurs.</p>
         </aside>
     </main>
 
-    <script is:inline src="../js/tree.js"></script>
+    <script is:inline type="module" src="../js/tree.js"></script>
 </SiteLayout>

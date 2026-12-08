@@ -1,0 +1,55 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+    title="Arbre panoramique | Emmanuel Poirot"
+    fonts="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600&display=swap"
+    viewport="width=device-width, initial-scale=1.0"
+    styles={[
+        "../css/0-base/common.css",
+        "../css/2-pages/tree-panorama.css",
+    ]}
+    bodyClass="panorama-page"
+>
+    <main class="panorama-experience">
+        <section id="panorama-stage" tabindex="0" aria-label="Paysage panoramique" aria-describedby="panorama-help">
+            <canvas id="panorama-background" aria-hidden="true"></canvas>
+            <svg id="panorama-branches" aria-hidden="true"></svg>
+            <div id="panorama-nodes"></div>
+
+            <nav class="panorama-nav" aria-label="Commandes du panorama">
+                <a class="panorama-control" href="arbre.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+                    <span>Arbre classique</span>
+                </a>
+                <button class="panorama-control" id="panorama-reset" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v4m0 12v4M2 12h4m12 0h4" /></svg>
+                    <span>Recentrer</span>
+                </button>
+            </nav>
+
+            <header class="panorama-heading">
+                <h1>Arbre panoramique</h1>
+                <p id="panorama-help">Glissez pour tourner ou utilisez les flèches du clavier.</p>
+            </header>
+
+            <div class="panorama-map">
+                <p id="hemisphere-title">Hémisphère</p>
+                <p id="hemisphere-help" class="panorama-sr-only">Sélectionnez un point pour ouvrir son concept. Glissez sur la carte ou utilisez les flèches pour orienter la vue. La touche Entrée recentre sur le concept sélectionné.</p>
+                <svg id="hemisphere-map" viewBox="0 0 180 180" role="group" tabindex="0" aria-labelledby="hemisphere-title" aria-describedby="hemisphere-help"></svg>
+            </div>
+        </section>
+
+        <aside class="panorama-details" id="panorama-details" aria-labelledby="panorama-title">
+            <nav id="panorama-breadcrumb" class="panorama-breadcrumb" aria-label="Chemin dans l’arbre"></nav>
+            <div aria-live="polite" aria-atomic="true">
+                <h2 id="panorama-title">Racines</h2>
+                <p id="panorama-text">Choisissez un concept pour poursuivre l’exploration.</p>
+            </div>
+            <div id="panorama-children" class="panorama-children"></div>
+        </aside>
+    </main>
+
+    <script is:inline type="module" src="../js/tree-panorama.js"></script>
+</SiteLayout>

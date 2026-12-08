@@ -2,17 +2,12 @@
    10. ARBRE THEMATIQUE (INTERACTIF & DYNAMIQUE)
    ========================================================================== */
 
-/* On s'assure que le body supporte la transition de couleur envoyée par le JS */
-body {
-    transition: background-color 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-    margin: 0;
-}
-
 .tree-container {
     display: grid;
-    grid-template-columns: 1fr 400px;
+    grid-template-columns: minmax(0, 1fr) 400px;
     height: 100vh;
-    background-color: transparent; /* Indispensable pour voir la couleur du body */
+    height: 100dvh;
+    background-color: #faf6ed;
     overflow: hidden;
     transition: grid-template-columns 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -22,12 +17,83 @@ body {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    overflow: clip;
     cursor: grab;
-    background-color: transparent;
+    touch-action: none;
 }
 
 #tree-canvas:active {
     cursor: grabbing;
+}
+
+.tree-landscapes {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    background: #e4e6d5;
+    pointer-events: none;
+}
+
+.tree-landscapes img,
+.tree-landscapes::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.tree-landscapes img {
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.65s ease;
+}
+
+.tree-landscapes img.is-visible {
+    opacity: 1;
+    z-index: 1;
+}
+
+.tree-landscapes::after {
+    content: "";
+    z-index: 2;
+    background: radial-gradient(ellipse at center, rgba(255, 251, 237, 0.38), rgba(255, 251, 237, 0.16) 82%);
+}
+
+.tree-back {
+    position: fixed;
+    top: 20px;
+    left: clamp(12px, 2.4vw, 30px);
+    z-index: 1000;
+}
+
+#ui-controls {
+    position: absolute;
+    top: 20px;
+    right: clamp(12px, 2.4vw, 24px);
+    z-index: 310;
+    display: flex;
+    gap: 8px;
+}
+
+#toggle-mode,
+.tree-view-link {
+    padding: 10px 20px;
+    border: 1px solid rgba(123, 101, 69, 0.25);
+    border-radius: 50px;
+    background: #fffcf4;
+    color: var(--text-color);
+    cursor: pointer;
+    font: 600 0.8rem/1.6 'Inter', sans-serif;
+}
+
+.tree-view-link {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tree-view-link:hover {
+    background: #f4e8d4;
 }
 
 #nodes-container {
@@ -47,69 +113,69 @@ body {
     z-index: 1;
 }
 
-.tree-line {
-    fill: none;
-    stroke-width: 3;
-    stroke-linecap: round;
-    /* Mélange la couleur du trait avec le fond pour un aspect organique */
-    mix-blend-mode: multiply; 
-    opacity: 0.7;
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: drawPath 1.5s ease-out forwards;
-    transition: stroke 1s ease, opacity 1s ease;
-}
-
-@keyframes drawPath {
-    to { stroke-dashoffset: 0; }
-}
-
 .node {
     position: absolute;
-    background: white;
+    background: #fffbf2;
     padding: 16px 28px;
     border-radius: 50px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 14px rgba(62, 42, 24, 0.16);
     cursor: pointer;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid #aa8b5d;
+    color: #382e23;
+    font: inherit;
     transform: translate(-50%, -50%);
     z-index: 10;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     user-select: none;
-    pointer-events: auto !important;
     white-space: nowrap;
-    opacity: 0;
-    transform: translate(-50%, -40%) scale(0.9); /* Part de plus bas et plus petit */
-    animation: nodeEmergence 0.2s cubic-bezier(0.2, 1, 0.3, 1) forwards;
-    animation-delay: 1s;
+    animation: nodeEmergence 0.3s cubic-bezier(0.2, 1, 0.3, 1) 0.45s backwards;
 }
 
 .node:hover {
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 6px 18px rgba(62, 42, 24, 0.24);
     z-index: 100;
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: translate(-50%, -50%) scale(1.04);
+}
+
+.node:focus-visible {
+    outline: 2px solid #536044;
+    outline-offset: 4px;
+    z-index: 110;
 }
 
 .node.is-dimmed {
-    opacity: 0.3;
-    filter: grayscale(0.8);
+    background: #f7f1e7;
+    color: #504339;
+    border-color: #b19d80;
+}
+
+.node[aria-current="true"] {
+    border-color: #876334;
+    background: #fffdf6;
+    box-shadow: 0 4px 17px rgba(62, 42, 24, 0.22);
 }
 
 /* --- PANNEAU D'INFORMATION (SIDEBAR) --- */
 .info-panel {
-    background: rgba(255, 255, 255, 0.8); /* Fond blanc translucide */
-    backdrop-filter: blur(12px); /* Effet de flou sur la couleur de fond */
-    -webkit-backdrop-filter: blur(12px);
+    background: #faf6ed;
     padding: 60px;
+    overflow-y: auto;
     border-left: 1px solid rgba(0, 0, 0, 0.05);
     z-index: 1000;
     transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
     transform: translateX(0);
 }
 
+.info-panel-rule {
+    width: 40px;
+    height: 1px;
+    margin-bottom: 30px;
+    background: #aa8b5d;
+}
+
 /* --- MODE FOCUS : ACTIVATION --- */
 .mode-focus-active {
-    grid-template-columns: 1fr 0px !important;
+    grid-template-columns: minmax(0, 1fr) 0px;
 }
 
 .mode-focus-active .info-panel {
@@ -118,30 +184,26 @@ body {
     pointer-events: none;
 }
 
-.mode-focus-active #ui-controls {
-    right: 30px !important; /* On ajuste la position finale du bouton */
-}
-
 /* --- NOEUD EN MODE FOCUS --- */
 .node.is-focused {
-    background: #2c2c2c !important; 
-    color: white !important;
-    padding: 30px 40px !important;
-    max-width: 380px;
-    white-space: normal !important;
+    padding: 26px 35px;
+    width: min(380px, calc(100vw - 32px));
+    border-radius: 28px;
+    white-space: normal;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    box-shadow: 0 12px 32px rgba(62, 42, 24, 0.24);
     z-index: 200;
-    transform: translate(-50%, -50%) scale(1.1);
+    transform: translate(-50%, -50%);
 }
 
 .node .node-description {
+    display: block;
     opacity: 0;
     max-height: 0;
     overflow: hidden;
     font-size: 0.95rem;
     margin-top: 0;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.6;
     transition: opacity 0.6s ease, margin-top 0.4s ease, max-height 0.6s ease;
 }
@@ -153,8 +215,119 @@ body {
 }
 
 @keyframes nodeEmergence {
-    to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%) scale(0.9);
     }
+}
+
+@media (max-width: 900px) {
+    #ui-controls {
+        align-items: flex-end;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 760px) {
+    .tree-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) min(37%, 250px);
+        transition-property: grid-template-rows;
+    }
+
+    .mode-focus-active {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) 0px;
+    }
+
+    .info-panel {
+        padding: 22px 24px;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        border-left: none;
+    }
+
+    .mode-focus-active .info-panel {
+        transform: translateY(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tree-container, .tree-landscapes img, .info-panel, .node, .node .node-description {
+        transition: none;
+        animation: none;
+    }
+}
+
+.tree-minimap {
+    position: absolute;
+    right: clamp(12px, 2.4vw, 24px);
+    bottom: clamp(12px, 2.4vw, 24px);
+    z-index: 300;
+    width: clamp(7.5rem, 17vw, 11rem);
+    padding: 8px;
+    border: 1px solid rgba(81, 57, 34, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 250, 243, 0.94);
+    box-shadow: 0 4px 16px rgba(45, 28, 17, 0.12);
+    color: #4a3728;
+    cursor: default;
+}
+
+#tree-minimap-title {
+    margin: 0 0 4px 2px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.tree-minimap-help {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#tree-minimap {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #f0e8da;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+#tree-minimap:focus-visible {
+    outline: 2px solid #4f673a;
+    outline-offset: 3px;
+}
+
+.tree-minimap-viewport {
+    fill: #688449;
+    fill-opacity: 0.16;
+    stroke: #547041;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.tree-minimap-branches {
+    fill: none;
+    stroke: #896643;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.tree-minimap-node {
+    fill: #6b4c32;
+}
+
+.tree-minimap-node.is-active {
+    fill: #3e5a36;
+    stroke: #fffaf3;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
 }

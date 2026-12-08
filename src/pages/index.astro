@@ -17,11 +17,11 @@ const styles = [
 >
     <header class="hero-modern">
         <div class="hero-inner">
+            <p class="hero-name">Emmanuel Poirot</p>
             <h1>
                 <span class="light">Quelle partie de  </span><span class="italic">Votre histoire</span> <br>
                 <span class="light">Venez vous guerir ?</span>
             </h1>
-            <p>emmanuel Poirot</p>
         </div>
     </header>
 
@@ -38,3 +38,20 @@ const styles = [
         </a>
     </section>
 </SiteLayout>
+
+<style>
+    .hero-name {
+        position: relative;
+        inset-block-start: clamp(-3rem, -3vw, -1.25rem);
+        margin: 0 0 1.25rem;
+        color: var(--primary);
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.4rem, 6vw, 4.5rem);
+        font-weight: 400;
+        line-height: 1.1;
+    }
+
+    .hero-inner h1 {
+        margin-top: 0;
+    }
+</style>

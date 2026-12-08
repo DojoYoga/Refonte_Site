@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const styles = [
+  'css/0-base/common.css',
+  'css/0-base/style.css',
+  'css/1-components/split-panels.css',
+  'css/2-pages/info-pers.css',
+];
+---
+<SiteLayout
+  title="Emmanuel Poirot | Psychopraticien"
+  styles={styles}
+  fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&display=swap"
+  bodyClass="modern-theme"
+  afterLocalFonts
+>
+    <header class="hero-modern">
+        <div class="hero-inner">
+            <h1>
+                <span class="light">Quelle partie de  </span><span class="italic">Votre histoire</span> <br>
+                <span class="light">Venez vous guerir ?</span>
+            </h1>
+            <p>emmanuel Poirot</p>
+        </div>
+    </header>
+
+    <section class="hero-split">
+        <a href="html/therapie-individuelle.html" class="split-side side-solo">
+            <h2>Thérapie INDIVIDUELLE</h2>
+            <p>Me retrouver </p>
+            <button class="btn-minimal">Entrer</button>
+        </a>
+        <a href="html/therapie-couple.html" class="split-side side-couple">
+            <span>Accompagnement du COUPLE</span>
+            <h2>Nous retrouver</h2>
+            <button class="btn-minimal">Explorer</button>
+        </a>
+    </section>
+</SiteLayout>

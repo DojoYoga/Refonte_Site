@@ -1,0 +1,52 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+    viewport="width=device-width, initial-scale=1.0"
+    title="Thérapie de Couple - Emmanuel Poirot"
+    fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;600&display=swap"
+    afterLocalFonts
+    styles={[
+        "../css/0-base/common.css",
+        "../css/0-base/style.css",
+        "../css/1-components/split-panels.css",
+        "../css/1-components/cardio.css",
+    ]}
+    bodyClass="no-scroll"
+>
+    <nav class="top-nav overlay">
+        <a href="../index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Retour</span>
+        </a>
+        <a href="reservation.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Rdv</span>
+        </a>
+    </nav>
+
+    <main class="hero-split triple">
+
+        <a href="quiz-couple.html" class="split-side side-diagnostic">
+            <div class="side-content">
+                <h2>Le Quiz</h2>
+                <p>Comprendre ce que peut la CNV</p>
+                
+                <div class="btn-cardio">
+                    <svg width="100%" height="40" viewBox="0 0 400 60" preserveAspectRatio="none">
+                        <path class="mini-pulse-path" d="M0,30 L150,30 L155,20 L165,45 L175,10 L185,50 L190,30 L400,30" />
+                    </svg>
+                </div>
+            </div>
+        </a>
+        <a href="methode.html" class="split-side side-methode">
+            <div class="side-content">
+                <h2>La Méthode</h2>
+                <p>CNV et approche systémique</p>
+                <button class="btn-minimal">Découvrir</button>
+            </div>
+        </a>
+        
+    </main>
+</SiteLayout>

@@ -1,0 +1,85 @@
+/* ==========================================================================
+   2. NAVIGATION & BOUTON RETOUR
+   ========================================================================== */
+.top-nav {
+    padding: 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.back-link {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(44, 44, 44, 0.1);
+    border-radius: 50px;
+    background-color: var(--white);
+    transition: var(--transition-bounce);
+}
+
+.back-link:hover {
+    background-color: var(--text-color);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   4. BOUTON MINIMAL (ANIMATION SPIRALE FRAGMENTÉE)
+   ========================================================================== */
+.btn-minimal {
+    display: inline-block;
+    padding: 12px 40px;
+    background: transparent;
+    border: none;
+    position: relative;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-color);
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 1;
+}
+
+.btn-minimal::before,
+.btn-minimal::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160%;
+    height: 300%;
+    border: 2px dashed var(--text-color);
+    border-radius: 45%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+    transform-origin: center; 
+}
+
+.btn-minimal::before { transform: translate(-50%, -50%) rotate(0deg) scale(1.5); }
+.btn-minimal::after { transform: translate(-50%, -50%) rotate(90deg) scale(1.2); border-style: dotted; }
+
+.btn-minimal:hover::before,
+.btn-minimal:hover::after {
+    opacity: 0.25;
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    border-style: solid;
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+}

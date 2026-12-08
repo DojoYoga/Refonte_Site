@@ -1,0 +1,31 @@
+/* ==========================================================================
+   3. HERO SPLIT & SAS TRIPLE (THERAPIE COUPLE)
+   ========================================================================== */
+.hero-split { 
+    display: flex; 
+    height: 100vh; 
+    width: 100vw;
+    overflow: hidden; 
+}
+
+.split-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+}
+
+.split-side:hover { flex: 1.4; }
+
+.side-solo { background-color: var(--accent-solo); }
+.side-couple { background-color: var(--accent-couple); }
+.side-diagnostic { background-color: var(--accent-couple-light); }
+.side-methode { background-color: var(--accent-couple); }
+.side-rdv { background-color: var(--accent-couple-dark); }

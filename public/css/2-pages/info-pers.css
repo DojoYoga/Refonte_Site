@@ -1,0 +1,170 @@
+/* ==========================================================================
+   11. DESIGN IMMERSIF & MODERNE (FINAL UNIFIÉ & ANIMÉ)
+   ========================================================================== */
+
+.modern-theme {
+    background-color: #fdfcf9;
+    --primary: #2c2c2c;
+    --accent: #c9b89b;
+    --white: #ffffff;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Animations (Keyframes) --- */
+
+/* Apparition vers le haut */
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Flottement doux pour les mots en italique */
+@keyframes softFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* --- Hero & Bases --- */
+.hero-modern { 
+    min-height: 80vh; 
+    display: flex; 
+    align-items: center; 
+    padding: 100px 10%; 
+}
+
+.hero-modern h1 { 
+    font-size: clamp(2.8rem, 7vw, 5.5rem); 
+    line-height: 1.1; 
+    font-weight: 400;
+    color: var(--primary);
+}
+
+.reveal-text {
+    display: block;
+    opacity: 0;
+    animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Décalage pour un effet de lecture fluide */
+.reveal-text:nth-child(1) { animation-delay: 0.2s; }
+.reveal-text:nth-child(2) { animation-delay: 0.4s; }
+
+.hero-modern .italic { 
+    font-family: 'Playfair Display', serif; 
+    font-style: italic; 
+    color: var(--accent); 
+    display: inline-block;
+    animation: softFloat 5s ease-in-out infinite;
+}
+
+.hero-intro { 
+    max-width: 500px; 
+    margin-top: 50px; 
+    padding-left: 30px; 
+    border-left: 1px solid var(--accent); 
+    font-size: 1.1rem; 
+    color: #555;
+    opacity: 0;
+    animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.8s;
+}
+
+/* --- Section Split (Individuel / Couple) --- */
+.hero-split {
+    display: flex;
+    height: 60vh;
+    width: 100%;
+}
+
+.split-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.side-solo { background: #f7f5f2; color: var(--primary); }
+.side-couple { background: var(--primary); color: var(--white); }
+
+.split-side h2 { font-size: 2.5rem; margin: 15px 0; transition: transform 0.4s ease; }
+.split-side span { letter-spacing: 4px; font-size: 0.8rem; opacity: 0.7; }
+
+.split-side:hover h2 { transform: scale(1.05); }
+
+/* --- Spectre (Noir) --- */
+.spectre-section { background: var(--primary); color: var(--white); padding: 100px 10%; }
+.spectre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 80px; }
+.spectre-item { position: relative; padding-top: 40px; }
+.num { font-family: 'Playfair Display', serif; font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
+.spectre-item h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent); }
+
+/* --- Details & Cartes --- */
+.details-section { padding: 120px 0; }
+.container-modern { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 100px; align-items: center; }
+.details-text h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; }
+.methods-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
+.methods-tags span { padding: 6px 16px; border: 1px solid #ddd; border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-card { background: #f7f5f2; padding: 50px; border-radius: 40px; }
+.info-card ul { list-style: none; padding: 0; margin-top: 20px; }
+.info-card li { margin-bottom: 15px; font-size: 0.95rem; }
+
+/* --- Couple Section --- */
+.couple-detail { padding: 80px 0; }
+.couple-box { background: var(--primary); color: var(--white); padding: 80px; border-radius: 60px; position: relative; }
+.couple-box h2 { font-size: 3rem; margin-bottom: 40px; }
+.couple-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; opacity: 0.9; }
+
+/* --- Section Cheminement --- */
+.path-section { padding: 120px 0; background-color: var(--white); }
+.path-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 100px; align-items: center; }
+
+.path-image-container {
+    position: relative;
+    height: 600px; 
+    width: 100%;
+    border-radius: 180px 40px 40px 40px; 
+    overflow: hidden; 
+    background: #f4f1ee;
+}
+
+.path-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+.path-text .sub-title { text-transform: uppercase; letter-spacing: 4px; font-size: 0.7rem; color: var(--accent); display: block; margin-bottom: 20px; }
+.commitments { display: grid; grid-template-columns: 1fr; gap: 30px; margin: 40px 0; }
+.commitments .item h4 { font-size: 0.9rem; text-transform: uppercase; margin-bottom: 8px; color: var(--primary); }
+.commitments .item p { font-size: 0.95rem; color: #666; line-height: 1.5; }
+.final-note { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: var(--primary); margin-top: 50px; }
+
+/* --- Footer & Pills --- */
+.footer-cta-modern { padding: 100px 0; text-align: center; }
+.cta-container { display: flex; justify-content: center; gap: 20px; }
+.pill-btn { padding: 18px 40px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.4s ease; display: inline-flex; align-items: center; border: none; cursor: pointer; }
+.pill-btn.primary { background: var(--primary); color: white; }
+.pill-btn.secondary { border: 1px solid #ddd; color: var(--primary); background: transparent; }
+.pill-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+/* --- Responsive Global --- */
+@media (max-width: 1024px) {
+    .details-grid, .couple-content, .path-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hero-modern { padding: 80px 5%; }
+    .hero-split { flex-direction: column; height: auto; }
+    .split-side { padding: 80px 20px; }
+}

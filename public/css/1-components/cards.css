@@ -1,0 +1,36 @@
+/* ==========================================================================
+   9. CARTES METHODE (RÉORGANISÉ)
+   ========================================================================== */
+
+/* 1. ÉTAT CACHÉ (Par défaut) */
+.method-card {
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity, filter;
+}
+
+/* 2. VARIATIONS DES DÉPARTS */
+.method-card[data-anim="slide-left"] { transform: translateX(-200px) rotate(-8deg); }
+.method-card[data-anim="expand"] { transform: scale(0.4); filter: blur(15px); }
+.method-card[data-anim="depth"] { transform: translateZ(-800px) scale(0.5); filter: brightness(0); }
+.method-card[data-anim="slide-right"] { transform: translateX(200px) rotate(8deg); }
+.method-card[data-anim="reveal"] { transform: rotateX(90deg); transform-origin: top; }
+.method-card[data-anim="aggregate"] {
+    transform: scale(3);
+    filter: blur(50px);
+    letter-spacing: 30px; 
+}
+.method-card[data-anim="focus"] { transform: scale(1.1); filter: blur(25px) saturate(0); }
+
+/* 3. ÉTAT VISIBLE (Écrit APRÈS pour gagner la priorité) */
+.method-card.is-visible {
+    opacity: 1 !important; /* Force l'apparition */
+    transform: translate(0, 0) rotate(0deg) scale(1) rotateX(0deg) !important;
+    filter: blur(0px) brightness(1) saturate(1) !important;
+    letter-spacing: normal !important; /* Indispensable pour la carte 06 */
+}
+
+/* 4. ANIMATIONS DE FLOTTEMENT (Une fois visible) */
+.method-card[data-anim="aggregate"].is-visible { 
+    animation: float-Scale 4s ease-in-out infinite alternate 1.5s; 
+}

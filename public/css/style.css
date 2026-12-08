@@ -1,0 +1,758 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --bg-color: #FAF9F6;
+    --text-color: #2C2C2C;
+    --accent-couple: #DBCBB0;
+    --accent-couple-light: #E6DED1;
+    --accent-couple-dark: #C9B89B;
+    --accent-solo: #E5E7EB;
+    --accent-quiz: #E6DED1;
+    --accent-success: #83c447;
+    --white: #FFFFFF;
+    --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 { 
+    font-family: 'Playfair Display', serif; 
+    font-weight: 400; 
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   2. NAVIGATION & BOUTON RETOUR
+   ========================================================================== */
+.top-nav {
+    padding: 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.back-link {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(44, 44, 44, 0.1);
+    border-radius: 50px;
+    background-color: var(--white);
+    transition: var(--transition-bounce);
+}
+
+.back-link:hover {
+    background-color: var(--text-color);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   3. HERO SPLIT & SAS TRIPLE (THERAPIE COUPLE)
+   ========================================================================== */
+.hero-split { 
+    display: flex; 
+    height: 100vh; 
+    width: 100vw;
+    overflow: hidden; 
+}
+
+.split-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+}
+
+.split-side:hover { flex: 1.4; }
+
+.side-solo { background-color: var(--accent-solo); }
+.side-couple { background-color: var(--accent-couple); }
+.side-diagnostic { background-color: var(--accent-couple-light); }
+.side-methode { background-color: var(--accent-couple); }
+.side-rdv { background-color: var(--accent-couple-dark); }
+
+.side-content {
+    max-width: 320px;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.side-content span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.split-side:hover .side-content {
+    opacity: 1;
+    transform: translateY(-10px);
+}
+
+/* ==========================================================================
+   4. BOUTON MINIMAL (ANIMATION SPIRALE FRAGMENTÉE)
+   ========================================================================== */
+.button-isolation-zone {
+    margin-top: 80px;
+    height: 120px; /* On réserve l'espace nécessaire pour l'animation */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.btn-minimal {
+    display: inline-block;
+    padding: 12px 40px;
+    background: transparent;
+    border: none;
+    position: relative;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-color);
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 1; /* Le bouton est sur sa propre couche */
+}
+
+.btn-minimal::before,
+.btn-minimal::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160%;
+    height: 300%;
+    border: 2px dashed var(--text-color);
+    border-radius: 45%;
+    opacity: 0;
+    pointer-events: none; /* Crucial pour ne pas interférer avec la souris */
+    z-index: -1;
+    transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+    /* On force l'origine pour éviter les micro-décalages */
+    transform-origin: center; 
+}
+
+/* On garde vos réglages d'origine */
+.btn-minimal::before { transform: translate(-50%, -50%) rotate(0deg) scale(1.5); }
+.btn-minimal::after { transform: translate(-50%, -50%) rotate(90deg) scale(1.2); border-style: dotted; }
+
+.btn-minimal:hover::before,
+.btn-minimal:hover::after {
+    opacity: 0.25;
+    width: 100%; /* S'aligne parfaitement au bouton */
+    height: 100%;
+    border-radius: 50px;
+    border-style: solid;
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+}
+
+.btn-minimal:hover::after {
+    transition-delay: 0.1s;
+    opacity: 0.15;
+    transform: translate(-50%, -50%) rotate(-360deg) scale(1);
+}
+
+/* ==========================================================================
+   5. BOUTON CARDIO (INTERACTIF)
+   ========================================================================== */
+/* --- LE BOUTON CARDIO --- */
+.btn-cardio {
+    margin-top: 2rem;
+    padding: 20px 10px; /* Un peu de padding pour laisser respirer la pilule */
+    background: transparent;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    width: 100%;
+    max-width: 220px;
+    text-decoration: none;
+    z-index: 1;
+}
+
+/* --- LA PILULE (APPARITION AU SURVOL) --- */
+.btn-cardio::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 1px solid var(--text-color);
+    border-radius: 50px;
+    opacity: 0;
+    transform: scale(0.85); /* Effet d'agrandissement */
+    transition: var(--transition-bounce);
+    z-index: -1;
+}
+
+/* --- L'ONDE SVG --- */
+.mini-pulse-path {
+    fill: none;
+    stroke: var(--text-color);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 800;
+    animation: mini-dash 3s linear infinite;
+    transition: stroke 0.4s ease;
+}
+
+/* --- LE LABEL --- */
+.btn-label {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-color);
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+/* --- ÉTATS AU SURVOL (via le parent split-side) --- */
+
+/* La pilule apparaît */
+.split-side:hover .btn-cardio::before {
+    opacity: 0.2;
+    transform: scale(1);
+}
+
+/* Le texte devient plus net */
+.split-side:hover .btn-label {
+    opacity: 0.9;
+    letter-spacing: 4px;
+}
+
+/* L'onde accélère et change de couleur */
+.split-side:hover .mini-pulse-path {
+    stroke: var(--accent-success);
+    animation-duration: 1.2s;
+}
+
+/* --- ANIMATION DU TRACÉ --- */
+@keyframes mini-dash {
+    from { stroke-dashoffset: 800; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   6. DIAGNOSTIC INTERACTIF (CONTAINER)
+   ========================================================================== */
+.cnv-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 3rem;
+    background: var(--white);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.04);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+#pulse-line {
+    fill: none;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 1s ease-in-out;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.quiz-btn {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 20px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition-bounce);
+    text-align: left;
+    color: var(--text-color);
+}
+
+.quiz-btn:hover {
+    border-color: var(--text-color);
+    background-color: var(--accent-quiz);
+    transform: translateX(10px);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-split { flex-direction: column; height: auto; }
+    .split-side { height: 50vh; min-height: 320px; }
+    .hero-split.triple .split-side { height: 33.33vh; }
+    .cnv-container { margin: 1rem; padding: 2rem; min-height: auto; }
+    
+    /* On simplifie l'animation courbes sur mobile pour éviter les bugs de collision */
+    .btn-minimal::before, .btn-minimal::after { display: none; }
+    .btn-minimal { border: 1px solid rgba(44, 44, 44, 0.1); border-radius: 50px; }
+}
+
+/* ==========================================================================
+   8. SECTION RENDEZ-VOUS (ALIGNÉE)
+   ========================================================================== */
+.booking-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    text-align: center;
+}
+
+.booking-header {
+    margin-bottom: 60px;
+}
+
+.booking-header h2 {
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+}
+
+.booking-header p {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+}
+
+.calendly-wrapper {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.03);
+    overflow: hidden;
+    width: 100%;
+    /* On s'assure que le wrapper est assez large pour le mode "Desktop" de Calendly */
+    min-height: 700px; 
+}
+
+/* ==========================================================================
+   9. CARTES METHODE (SECTION COMPLÈTE CORRIGÉE)
+   ========================================================================== */
+
+/* --- BASE COMMUNE --- */
+.method-card {
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity, filter;
+}
+
+/* 01. Entrée depuis la gauche */
+.method-card[data-anim="slide-left"] { transform: translateX(-200px) rotate(-8deg); }
+
+/* 02. Expansion depuis le centre */
+.method-card[data-anim="expand"] { transform: scale(0.4); filter: blur(15px); }
+
+/* 03. Émergence du fond */
+.method-card[data-anim="depth"] { transform: translateZ(-800px) scale(0.5); filter: brightness(0); }
+
+/* 04. Entrée depuis la droite */
+.method-card[data-anim="slide-right"] { transform: translateX(200px) rotate(8deg); }
+
+/* 05. Basculement */
+.method-card[data-anim="reveal"] { transform: rotateX(90deg); transform-origin: top; }
+
+/* 06. EFFET ORIGINAL : CONDENSATION (Aggregate) */
+.method-card[data-anim="aggregate"] {
+    transform: scale(3); /* La carte arrive de "partout" autour de l'écran */
+    filter: blur(50px);
+    letter-spacing: 30px; /* Les lettres sont éparpillées */
+    opacity: 0;
+}
+
+/* 07. Mise au point */
+.method-card[data-anim="focus"] { transform: scale(1.1); filter: blur(25px) saturate(0); }
+
+/* --- ÉTAT VISIBLE (Commun à tous) --- */
+.method-card.is-visible {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1) rotateX(0deg);
+    filter: blur(0px) brightness(1) saturate(1);
+    letter-spacing: normal; /* Le texte de la 06 se rassemble ici */
+}
+
+/* --- FLOTTEMENTS PERSONNALISÉS --- */
+
+/* Slide (01 et 04) : Horizontal */
+.method-card[data-anim="slide-left"].is-visible, 
+.method-card[data-anim="slide-right"].is-visible { 
+    animation: float-X 5s ease-in-out infinite alternate 1.2s; 
+}
+
+/* Expand, Focus et Aggregate (02, 06, 07) : Pulsation */
+.method-card[data-anim="expand"].is-visible,
+.method-card[data-anim="focus"].is-visible,
+.method-card[data-anim="aggregate"].is-visible { 
+    animation: float-Scale 4s ease-in-out infinite alternate 1.5s; 
+}
+
+/* Depth et Reveal (03 et 05) : Vertical */
+.method-card[data-anim="depth"].is-visible,
+.method-card[data-anim="reveal"].is-visible { 
+    animation: float-Y 6s ease-in-out infinite alternate 1.2s; 
+}
+
+/* --- DÉFINITION DES KEYFRAMES --- */
+@keyframes float-X { 
+    from { transform: translateX(0); } 
+    to { transform: translateX(15px); } 
+}
+
+@keyframes float-Y { 
+    from { transform: translateY(0); } 
+    to { transform: translateY(-20px); } 
+}
+
+@keyframes float-Scale { 
+    from { transform: scale(1); } 
+    to { transform: scale(1.02); } 
+}
+
+/* ==========================================================================
+   10. ARBRE THEMATIQUE (INTERACTIF & DYNAMIQUE)
+   ========================================================================== */
+
+/* On s'assure que le body supporte la transition de couleur envoyée par le JS */
+body {
+    transition: background-color 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0;
+}
+
+.tree-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    height: 100vh;
+    background-color: transparent; /* Indispensable pour voir la couleur du body */
+    overflow: hidden;
+    transition: grid-template-columns 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#tree-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: grab;
+    background-color: transparent;
+}
+
+#tree-canvas:active {
+    cursor: grabbing;
+}
+
+#nodes-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+#tree-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10000px;
+    height: 10000px;
+    pointer-events: none; 
+    z-index: 1;
+}
+
+.tree-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    /* Mélange la couleur du trait avec le fond pour un aspect organique */
+    mix-blend-mode: multiply; 
+    opacity: 0.7;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPath 1.5s ease-out forwards;
+    transition: stroke 1s ease, opacity 1s ease;
+}
+
+@keyframes drawPath {
+    to { stroke-dashoffset: 0; }
+}
+
+.node {
+    position: absolute;
+    background: white;
+    padding: 16px 28px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.05);
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    pointer-events: auto !important;
+    white-space: nowrap;
+}
+
+.node:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 100;
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.node.is-dimmed {
+    opacity: 0.3;
+    filter: grayscale(0.8);
+}
+
+/* --- PANNEAU D'INFORMATION (SIDEBAR) --- */
+.info-panel {
+    background: rgba(255, 255, 255, 0.8); /* Fond blanc translucide */
+    backdrop-filter: blur(12px); /* Effet de flou sur la couleur de fond */
+    -webkit-backdrop-filter: blur(12px);
+    padding: 60px;
+    border-left: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+    transform: translateX(0);
+}
+
+/* --- MODE FOCUS : ACTIVATION --- */
+.mode-focus-active {
+    grid-template-columns: 1fr 0px !important;
+}
+
+.mode-focus-active .info-panel {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-focus-active #ui-controls {
+    right: 30px !important; /* On ajuste la position finale du bouton */
+}
+
+/* --- NOEUD EN MODE FOCUS --- */
+.node.is-focused {
+    background: #2c2c2c !important; 
+    color: white !important;
+    padding: 30px 40px !important;
+    max-width: 380px;
+    white-space: normal !important;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    z-index: 200;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.node .node-description {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    font-size: 0.95rem;
+    margin-top: 0;
+    font-weight: 300;
+    line-height: 1.6;
+    transition: opacity 0.6s ease, margin-top 0.4s ease, max-height 0.6s ease;
+}
+
+.node.is-focused .node-description {
+    opacity: 1;
+    max-height: 500px; 
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   11. DESIGN IMMERSIF & MODERNE (FINAL UNIFIÉ)
+   ========================================================================== */
+
+.modern-theme {
+    background-color: #fdfcf9;
+    --primary: #2c2c2c;
+    --accent: #c9b89b;
+    --white: #ffffff;
+}
+
+/* --- Hero & Bases --- */
+.hero-modern { min-height: 80vh; display: flex; align-items: center; padding: 100px 10%; }
+.hero-modern h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1; font-weight: 400; }
+.hero-modern .italic { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent); }
+.hero-intro { max-width: 500px; margin-top: 50px; padding-left: 30px; border-left: 1px solid var(--accent); font-size: 1.1rem; color: #555; }
+
+/* --- Spectre (Noir) --- */
+.spectre-section { background: var(--primary); color: var(--white); padding: 100px 10%; }
+.spectre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 80px; }
+.spectre-item { position: relative; padding-top: 40px; }
+.num { font-family: 'Playfair Display', serif; font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
+.spectre-item h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent); }
+
+/* --- Details & Cartes --- */
+.details-section { padding: 120px 0; }
+.container-modern { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 100px; align-items: center; }
+.details-text h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; }
+.methods-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
+.methods-tags span { padding: 6px 16px; border: 1px solid #ddd; border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-card { background: #f7f5f2; padding: 50px; border-radius: 40px; }
+.info-card ul { list-style: none; padding: 0; margin-top: 20px; }
+.info-card li { margin-bottom: 15px; font-size: 0.95rem; }
+
+/* --- Couple Section --- */
+.couple-detail { padding: 80px 0; }
+.couple-box { background: var(--primary); color: var(--white); padding: 80px; border-radius: 60px; position: relative; }
+.couple-box h2 { font-size: 3rem; margin-bottom: 40px; }
+.couple-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; opacity: 0.9; }
+
+/* --- Section Cheminement (Cadrage Image Corrigé) --- */
+.path-section { padding: 120px 0; background-color: var(--white); }
+.path-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 100px; align-items: center; }
+
+.path-image-container {
+    position: relative;
+    height: 600px; /* Cadre défini */
+    width: 100%;
+    border-radius: 180px 40px 40px 40px; /* Forme organique */
+    overflow: hidden; /* Empêche tout débordement de l'image */
+    background: #f4f1ee;
+}
+
+.path-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image remplit le cadre sans déborder ni se déformer */
+    display: block;
+}
+
+.path-text .sub-title { text-transform: uppercase; letter-spacing: 4px; font-size: 0.7rem; color: var(--accent); display: block; margin-bottom: 20px; }
+.commitments { display: grid; grid-template-columns: 1fr; gap: 30px; margin: 40px 0; }
+.commitments .item h4 { font-size: 0.9rem; text-transform: uppercase; margin-bottom: 8px; color: var(--primary); }
+.commitments .item p { font-size: 0.95rem; color: #666; line-height: 1.5; }
+.final-note { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: var(--primary); margin-top: 50px; }
+
+/* --- Footer & Pills --- */
+.footer-cta-modern { padding: 100px 0; text-align: center; }
+.cta-container { display: flex; justify-content: center; gap: 20px; }
+.pill-btn { padding: 18px 40px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.4s ease; display: inline-flex; align-items: center; }
+.pill-btn.primary { background: var(--primary); color: white; }
+.pill-btn.secondary { border: 1px solid #ddd; color: var(--primary); }
+.pill-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+/* --- Responsive Global --- */
+@media (max-width: 1024px) {
+    .details-grid, .couple-content, .path-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hero-modern { padding: 80px 5%; }
+    .path-image-container { height: 450px; }
+}
+
+/* --- Section Techniques Gallery --- */
+.techniques-gallery {
+    padding: 120px 0;
+    background-color: #fdfcf9;
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-header .sub-title {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.7rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.techniques-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.tech-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid #f0ede7;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;
+}
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--accent);
+}
+
+.tech-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.tech-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.tech-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Ajustement Mobile */
+@media (max-width: 768px) {
+    .techniques-gallery { padding: 80px 0; }
+    .tech-card { min-height: auto; }
+}

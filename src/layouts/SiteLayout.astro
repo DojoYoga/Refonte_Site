@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  styles: string[];
+  fonts?: string;
+  viewport?: string;
+  bodyClass?: string;
+  bodyStyle?: string;
+  afterLocalFonts?: boolean;
+}
+
+const {
+  title,
+  styles,
+  fonts,
+  viewport,
+  bodyClass,
+  bodyStyle,
+  afterLocalFonts = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    {viewport && <meta name="viewport" content={viewport}>}
+    <title>{title}</title>
+    {fonts && !afterLocalFonts && <link rel="stylesheet" href={fonts}>}
+    {styles.map((href) => <link rel="stylesheet" href={href}>)}
+    {fonts && afterLocalFonts && <link rel="stylesheet" href={fonts}>}
+  </head>
+  <body class={bodyClass} style={bodyStyle}>
+    <slot />
+  </body>
+</html>

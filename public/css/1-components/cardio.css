@@ -1,0 +1,75 @@
+/* ==========================================================================
+   5. BOUTON CARDIO (INTERACTIF) - VERSION CORRIGÉE
+   ========================================================================== */
+.btn-cardio {
+    margin-top: 2rem;
+    padding: 20px 10px;
+    background: transparent;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    width: 100%;
+    max-width: 220px;
+    text-decoration: none;
+    z-index: 1;
+}
+
+.btn-cardio::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 1px solid var(--text-color);
+    border-radius: 50px;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: var(--transition-bounce);
+    z-index: -1;
+}
+
+/* --- ÉTAT AU SURVOL DU BOUTON (Apparition de la pilule) --- */
+.btn-cardio:hover::before {
+    opacity: 0.2;
+    transform: scale(1);
+}
+
+.btn-label {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-color);
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+/* --- CHANGEMENT DU LABEL AU SURVOL DU BOUTON --- */
+.btn-cardio:hover .btn-label {
+    opacity: 0.9;
+    letter-spacing: 4px;
+}
+
+.mini-pulse-path {
+    fill: none;
+    stroke: var(--text-color);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 800;
+    animation: mini-dash 3s linear infinite;
+    transition: stroke 0.4s ease;
+}
+
+/* --- CHANGEMENT DU RYTHME ET COULEUR AU SURVOL DU BOUTON --- */
+.btn-cardio:hover .mini-pulse-path {
+    stroke: var(--accent-success); /* Utilise la variable définie dans common.css */
+    animation-duration: 1.2s; /* Accélération du rythme */
+}
+
+@keyframes mini-dash {
+    from { stroke-dashoffset: 800; }
+    to { stroke-dashoffset: 0; }
+}

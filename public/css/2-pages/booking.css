@@ -1,0 +1,43 @@
+/* ==========================================================================
+   8. SECTION RENDEZ-VOUS (ALIGNÉE)
+   ========================================================================== */
+
+.booking-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    text-align: center;
+}
+
+.booking-header {
+    margin-bottom: 60px;
+}
+
+.booking-header h2 {
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+}
+
+.booking-header p {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+}
+
+.calendly-wrapper {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.03);
+    overflow: hidden;
+    width: 100%;
+    /* Assure la visibilité du widget Calendly */
+    min-height: 700px; 
+}
+
+/* Ajustement pour le widget Calendly interne */
+.calendly-inline-widget {
+    min-width: 320px; 
+    height: 100%;
+}

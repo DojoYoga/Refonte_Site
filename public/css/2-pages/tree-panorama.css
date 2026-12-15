@@ -15,9 +15,9 @@
 #panorama-stage {
     position: relative;
     isolation: isolate;
-    height: 100vh;
-    height: 100svh;
-    min-height: 34rem;
+    height: calc(100vh - var(--site-navigation-height));
+    height: calc(100svh - var(--site-navigation-height));
+    min-height: min(34rem, calc(100svh - var(--site-navigation-height)));
     overflow: hidden;
     background: #121725 url('../../img/ciel-nocturne/panorama-apercu.webp') center / cover no-repeat;
     cursor: grab;
@@ -350,9 +350,9 @@
 
     #panorama-stage {
         height: 66vh;
-        height: 66svh;
+        height: min(66svh, calc(100svh - var(--site-navigation-height)));
         min-height: 22rem;
-        min-height: min(22rem, 76svh);
+        min-height: min(22rem, 76svh, calc(100svh - var(--site-navigation-height)));
     }
 
     .panorama-heading {

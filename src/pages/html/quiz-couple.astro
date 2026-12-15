@@ -8,20 +8,17 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;600&display=swap"
     afterLocalFonts
     styles={[
-        "../css/0-base/common.css",
-        "../css/0-base/style.css",
         "../css/1-components/quizz.css",
         "../css/2-pages/booking.css",
     ]}
     bodyStyle="background-color: var(--accent-couple-light); margin: 0;"
 >
-    {"```"}
-
-    <nav class="top-nav">
+    <nav class="page-links" aria-label="Autour du quiz">
         <a href="therapie-couple.html" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Retour</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Thérapie de couple</span>
         </a>
+        <a href="methode.html" class="back-link">Découvrir la méthode</a>
     </nav>
 
     <main style="text-align: center; padding: 20px;">

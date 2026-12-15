@@ -41,3 +41,21 @@
     min-width: 320px; 
     height: 100%;
 }
+
+.reservation-section {
+    padding: 20px 0;
+}
+
+.reservation-section .calendly-wrapper {
+    width: min(100%, 1100px);
+    margin-inline: auto;
+    padding: 0;
+    border-radius: 20px;
+}
+
+.reservation-section .calendly-inline-widget {
+    width: 100%;
+    min-width: 0;
+    height: 700px;
+    height: max(700px, 75dvh);
+}

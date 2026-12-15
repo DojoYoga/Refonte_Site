@@ -1,7 +1,7 @@
 ---
 interface Props {
   title: string;
-  styles: string[];
+  styles?: string[];
   fonts?: string;
   viewport?: string;
   bodyClass?: string;
@@ -11,25 +11,36 @@ interface Props {
 
 const {
   title,
-  styles,
+  styles = [],
   fonts,
-  viewport,
+  viewport = "width=device-width, initial-scale=1.0",
   bodyClass,
   bodyStyle,
   afterLocalFonts = false,
 } = Astro.props;
+
+const basePath = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const home = `${basePath}index.html`;
+const booking = `${basePath}html/reservation.html`;
+const pathname = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
-    {viewport && <meta name="viewport" content={viewport}>}
+    <meta name="viewport" content={viewport}>
     <title>{title}</title>
     {fonts && !afterLocalFonts && <link rel="stylesheet" href={fonts}>}
+    <link rel="stylesheet" href={`${basePath}css/0-base/common.css`}>
+    <link rel="stylesheet" href={`${basePath}css/0-base/style.css`}>
     {styles.map((href) => <link rel="stylesheet" href={href}>)}
     {fonts && afterLocalFonts && <link rel="stylesheet" href={fonts}>}
   </head>
   <body class={bodyClass} style={bodyStyle}>
+    <nav class="site-navigation" aria-label="Navigation principale">
+      <a href={home} class="back-link" aria-current={pathname === basePath || pathname === home ? "page" : undefined}>Accueil</a>
+      <a href={booking} class="site-booking-link" aria-current={pathname === booking ? "page" : undefined}>Prendre RDV</a>
+    </nav>
     <slot />
   </body>
 </html>

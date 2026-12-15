@@ -35,10 +35,49 @@
     transform: scale(1.05);
 }
 
+.site-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 11000;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: var(--site-navigation-height);
+    padding-inline: var(--site-navigation-gutter);
+    border-bottom: 1px solid rgba(44, 44, 44, 0.1);
+    background: var(--surface-cream);
+}
+
+.site-navigation a {
+    white-space: nowrap;
+}
+
+.site-navigation a:focus-visible,
+.page-links a:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
+}
+
+.page-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1rem var(--site-navigation-gutter);
+}
+
+@media (max-width: 480px) {
+    .site-navigation .site-booking-link {
+        padding-inline: 18px;
+    }
+}
+
 /* ==========================================================================
    4. BOUTON MINIMAL (ANIMATION SPIRALE FRAGMENTÉE)
    ========================================================================== */
-.btn-minimal {
+:is(.btn-minimal, .site-booking-link) {
     display: inline-block;
     padding: 12px 40px;
     background: transparent;
@@ -54,8 +93,8 @@
     z-index: 1;
 }
 
-.btn-minimal::before,
-.btn-minimal::after {
+:is(.btn-minimal, .site-booking-link)::before,
+:is(.btn-minimal, .site-booking-link)::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -71,15 +110,24 @@
     transform-origin: center; 
 }
 
-.btn-minimal::before { transform: translate(-50%, -50%) rotate(0deg) scale(1.5); }
-.btn-minimal::after { transform: translate(-50%, -50%) rotate(90deg) scale(1.2); border-style: dotted; }
+:is(.btn-minimal, .site-booking-link)::before { transform: translate(-50%, -50%) rotate(0deg) scale(1.5); }
+:is(.btn-minimal, .site-booking-link)::after { transform: translate(-50%, -50%) rotate(90deg) scale(1.2); border-style: dotted; }
 
-.btn-minimal:hover::before,
-.btn-minimal:hover::after {
+:is(.btn-minimal, .site-booking-link):hover::before,
+:is(.btn-minimal, .site-booking-link):hover::after,
+.site-booking-link:focus-visible::before,
+.site-booking-link:focus-visible::after {
     opacity: 0.25;
     width: 100%;
     height: 100%;
     border-radius: 50px;
     border-style: solid;
     transform: translate(-50%, -50%) rotate(360deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-booking-link::before,
+    .site-booking-link::after {
+        transition: none;
+    }
 }

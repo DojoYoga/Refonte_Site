@@ -8,6 +8,13 @@
     overflow: hidden; 
 }
 
+.hero-split.triple {
+    width: 100%;
+    height: calc(100vh - var(--site-navigation-height));
+    height: calc(100svh - var(--site-navigation-height));
+    min-height: 24rem;
+}
+
 .split-side {
     flex: 1;
     display: flex;
@@ -29,3 +36,11 @@
 .side-diagnostic { background-color: var(--accent-couple-light); }
 .side-methode { background-color: var(--accent-couple); }
 .side-rdv { background-color: var(--accent-couple-dark); }
+
+@media (max-width: 640px) {
+    .hero-split.triple {
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100svh - var(--site-navigation-height));
+    }
+}

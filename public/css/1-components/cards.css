@@ -4,6 +4,7 @@
 
 /* 1. ÉTAT CACHÉ (Par défaut) */
 .method-card {
+    background: var(--surface-cream);
     opacity: 0;
     transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, opacity, filter;
@@ -12,7 +13,11 @@
 /* 2. VARIATIONS DES DÉPARTS */
 .method-card[data-anim="slide-left"] { transform: translateX(-200px) rotate(-8deg); }
 .method-card[data-anim="expand"] { transform: scale(0.4); filter: blur(15px); }
-.method-card[data-anim="depth"] { transform: translateZ(-800px) scale(0.5); filter: brightness(0); }
+.method-card[data-anim="depth"] {
+    background: var(--surface-gray);
+    transform: translateZ(-800px) scale(0.5);
+    filter: brightness(0);
+}
 .method-card[data-anim="slide-right"] { transform: translateX(200px) rotate(8deg); }
 .method-card[data-anim="reveal"] { transform: rotateX(90deg); transform-origin: top; }
 .method-card[data-anim="aggregate"] {
@@ -20,7 +25,11 @@
     filter: blur(50px);
     letter-spacing: 30px; 
 }
-.method-card[data-anim="focus"] { transform: scale(1.1); filter: blur(25px) saturate(0); }
+.method-card[data-anim="focus"] {
+    background: var(--surface-gray-deep);
+    transform: scale(1.1);
+    filter: blur(25px) saturate(0);
+}
 
 /* 3. ÉTAT VISIBLE (Écrit APRÈS pour gagner la priorité) */
 .method-card.is-visible {

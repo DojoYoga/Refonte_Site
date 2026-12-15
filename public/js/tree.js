@@ -11,6 +11,8 @@ const focusButton = document.getElementById('toggle-mode');
 const breadcrumb = document.getElementById('breadcrumb');
 const infoTitle = document.getElementById('info-title');
 const infoText = document.getElementById('info-text');
+const photoCredit = document.getElementById('tree-photo-credit');
+const photoCredits = JSON.parse(photoCredit.dataset.credits);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const nodes = [];
@@ -62,7 +64,7 @@ function positionCamera(animate = false) {
 }
 
 canvas.addEventListener('pointerdown', (event) => {
-    if (drag || event.button !== 0 || event.target.closest('.node, #ui-controls, .tree-minimap')) return;
+    if (drag || event.button !== 0 || event.target.closest('.node, #ui-controls, .tree-minimap, .tree-photo-credit')) return;
 
     const viewport = readCameraViewport();
     viewCenter = {
@@ -111,12 +113,15 @@ function showLandscape(name) {
         if (requestedLandscape === name) revealLandscape(image);
     }, { once: true });
     image.addEventListener('error', () => image.remove(), { once: true });
-    image.src = new URL(`../img/arbre/${name}.webp`, import.meta.url).href;
+    image.src = new URL(`../img/ciel-nocturne/${name}.webp`, import.meta.url).href;
     landscapes.appendChild(image);
 }
 
 function revealLandscape(image) {
     for (const scene of landscapes.children) scene.classList.toggle('is-visible', scene === image);
+    const { credit, url } = photoCredits[image.dataset.landscape];
+    photoCredit.textContent = credit;
+    photoCredit.href = url;
 }
 
 function addNode(data, x, y, angle, spread, parent = null) {

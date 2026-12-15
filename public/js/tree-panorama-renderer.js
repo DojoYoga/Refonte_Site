@@ -1,5 +1,4 @@
 const fullTurn = Math.PI * 2;
-const seamWidth = 0.045;
 
 export function cameraBasis(yaw, pitch) {
     const sinYaw = Math.sin(yaw);
@@ -38,13 +37,7 @@ function fragmentSource(precision) {
             vec3 direction = normalize(forward + right * span.x * viewPoint.x + up * span.y * viewPoint.y);
             float longitude = 0.5 + atan(direction.x, direction.z) / 6.28318530718;
             float latitude = 0.5 - asin(clamp(direction.y, -1.0, 1.0)) / 3.14159265359;
-            vec4 color = texture2D(photograph, vec2(longitude, latitude));
-            float edge = min(longitude, 1.0 - longitude);
-            if (edge < ${seamWidth}) {
-                vec4 opposite = texture2D(photograph, vec2(1.0 - longitude, latitude));
-                color = mix(color, opposite, 0.5 * (1.0 - smoothstep(0.0, ${seamWidth}, edge)));
-            }
-            gl_FragColor = color;
+            gl_FragColor = texture2D(photograph, vec2(longitude, latitude));
         }
     `;
 }
@@ -89,7 +82,7 @@ function createWebGLBackend(gl) {
     ]));
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -116,8 +109,8 @@ function createWebGLBackend(gl) {
 function limitImageWidth(image, limit) {
     if (image.width <= limit) return image;
     const scaled = document.createElement('canvas');
-    scaled.width = limit;
-    scaled.height = Math.round(image.height * limit / image.width);
+    scaled.width = 2 ** Math.floor(Math.log2(limit));
+    scaled.height = scaled.width / 2;
     scaled.getContext('2d').drawImage(image, 0, 0, scaled.width, scaled.height);
     return scaled;
 }
@@ -128,7 +121,7 @@ function createCanvasBackend(context) {
 
     function upload(image) {
         const source = document.createElement('canvas');
-        source.width = Math.min(1280, image.width);
+        source.width = Math.min(2048, image.width);
         source.height = Math.round(image.height * source.width / image.width);
         const input = source.getContext('2d', { willReadFrequently: true });
         input.drawImage(image, 0, 0, source.width, source.height);
@@ -153,21 +146,11 @@ function createCanvasBackend(context) {
                 const longitude = 0.5 + Math.atan2(xBase + right[0] * side, zBase + right[2] * side) / fullTurn;
                 const latitude = 0.5 - Math.asin(Math.max(-1, Math.min(1, yWorld / length))) / Math.PI;
                 const row = Math.min(sourceHeight - 1, Math.floor(latitude * sourceHeight)) * sourceWidth;
-                const sourceIndex = (row + Math.min(sourceWidth - 1, Math.floor(longitude * sourceWidth))) * 4;
-                const edge = Math.min(longitude, 1 - longitude);
-
-                if (edge < seamWidth) {
-                    const t = edge / seamWidth;
-                    const blend = 0.5 * (1 - t * t * (3 - 2 * t));
-                    const mirror = (row + Math.min(sourceWidth - 1, Math.floor((1 - longitude) * sourceWidth))) * 4;
-                    for (let channel = 0; channel < 3; channel++) {
-                        pixels[target + channel] = source[sourceIndex + channel] * (1 - blend) + source[mirror + channel] * blend;
-                    }
-                } else {
-                    pixels[target] = source[sourceIndex];
-                    pixels[target + 1] = source[sourceIndex + 1];
-                    pixels[target + 2] = source[sourceIndex + 2];
-                }
+                const column = Math.floor(longitude * sourceWidth) % sourceWidth;
+                const sourceIndex = (row + column) * 4;
+                pixels[target] = source[sourceIndex];
+                pixels[target + 1] = source[sourceIndex + 1];
+                pixels[target + 2] = source[sourceIndex + 2];
                 pixels[target + 3] = 255;
                 target += 4;
             }
@@ -179,11 +162,18 @@ function createCanvasBackend(context) {
     return { upload, render };
 }
 
-export function createPanoramaRenderer(canvas, imageUrl) {
+export function createPanoramaRenderer(canvas, sources) {
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false });
     const context = gl ? null : canvas.getContext('2d', { alpha: true });
     const viewportLimit = gl ? gl.getParameter(gl.MAX_VIEWPORT_DIMS) : [Infinity, Infinity];
+    const textureLimit = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 2048;
+    const compactDisplay = window.matchMedia('(max-width: 760px)').matches;
+    const qualityLimit = compactDisplay || navigator.deviceMemory <= 4 ? 4096 : 8192;
+    const downloadLimit = navigator.connection?.saveData ? 2048 : qualityLimit;
+    const compatibleSources = sources.filter(({ width }) => width <= Math.min(textureLimit, downloadLimit));
+    const imageSources = compatibleSources.length ? compatibleSources : sources.slice(-1);
     const image = new Image();
+    let sourceIndex = 0;
     let backend;
     let ready = false;
     let aspect = 1;
@@ -213,7 +203,7 @@ export function createPanoramaRenderer(canvas, imageUrl) {
     }
 
     function showImage() {
-        if (!backend) return;
+        if (!backend || gl?.isContextLost()) return;
         try {
             backend.upload(image);
             ready = true;
@@ -221,8 +211,14 @@ export function createPanoramaRenderer(canvas, imageUrl) {
             canvas.dataset.panoramaState = 'ready';
         } catch {
             ready = false;
-            canvas.dataset.panoramaState = 'unavailable';
+            loadNextImage();
         }
+    }
+
+    function loadNextImage() {
+        const source = imageSources[sourceIndex++];
+        canvas.dataset.panoramaState = source ? 'loading' : 'unavailable';
+        if (source) image.src = source.url;
     }
 
     function prepareBackend() {
@@ -244,11 +240,12 @@ export function createPanoramaRenderer(canvas, imageUrl) {
     });
     canvas.addEventListener('webglcontextrestored', () => {
         prepareBackend();
-        if (image.naturalWidth) showImage();
+        if (image.complete && image.naturalWidth) showImage();
+        else if (image.complete && backend) loadNextImage();
     });
-    image.addEventListener('load', showImage, { once: true });
-    image.addEventListener('error', () => { canvas.dataset.panoramaState = 'unavailable'; }, { once: true });
-    image.src = imageUrl;
+    image.addEventListener('load', showImage);
+    image.addEventListener('error', loadNextImage);
+    if (backend) loadNextImage();
 
     return { draw, resize };
 }

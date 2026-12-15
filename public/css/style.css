@@ -1,36 +1,4 @@
-/* ==========================================================================
-   1. VARIABLES & RESET
-   ========================================================================== */
-:root {
-    --bg-color: #FAF9F6;
-    --text-color: #2C2C2C;
-    --accent-couple: #DBCBB0;
-    --accent-couple-light: #E6DED1;
-    --accent-couple-dark: #C9B89B;
-    --accent-solo: #E5E7EB;
-    --accent-quiz: #E6DED1;
-    --accent-success: #83c447;
-    --white: #FFFFFF;
-    --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-* { box-sizing: border-box; }
-
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    margin: 0;
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-h1, h2, h3 { 
-    font-family: 'Playfair Display', serif; 
-    font-weight: 400; 
-    margin-bottom: 1rem;
-}
+@import url("./0-base/common.css");
 
 /* ==========================================================================
    2. NAVIGATION & BOUTON RETOUR
@@ -59,7 +27,7 @@ h1, h2, h3 {
     text-transform: uppercase;
     border: 1px solid rgba(44, 44, 44, 0.1);
     border-radius: 50px;
-    background-color: var(--white);
+    background-color: var(--surface-cream);
     transition: var(--transition-bounce);
 }
 
@@ -280,7 +248,7 @@ h1, h2, h3 {
     max-width: 800px;
     margin: 2rem auto;
     padding: 3rem;
-    background: var(--white);
+    background: var(--surface-cream);
     border-radius: 30px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.04);
     min-height: 500px;
@@ -304,7 +272,7 @@ h1, h2, h3 {
 }
 
 .quiz-btn {
-    background: var(--white);
+    background: var(--surface-cream);
     border: 1px solid rgba(0,0,0,0.1);
     padding: 20px 25px;
     border-radius: 15px;
@@ -362,7 +330,7 @@ h1, h2, h3 {
 }
 
 .calendly-wrapper {
-    background: var(--white);
+    background: var(--surface-cream);
     border-radius: 30px;
     padding: 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.03);
@@ -609,10 +577,9 @@ body {
    ========================================================================== */
 
 .modern-theme {
-    background-color: #fdfcf9;
-    --primary: #2c2c2c;
-    --accent: #c9b89b;
-    --white: #ffffff;
+    background-color: var(--bg-color);
+    --primary: var(--text-color);
+    --accent: #6d6050;
 }
 
 /* --- Hero & Bases --- */
@@ -621,8 +588,8 @@ body {
 .hero-modern .italic { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent); }
 .hero-intro { max-width: 500px; margin-top: 50px; padding-left: 30px; border-left: 1px solid var(--accent); font-size: 1.1rem; color: #555; }
 
-/* --- Spectre (Noir) --- */
-.spectre-section { background: var(--primary); color: var(--white); padding: 100px 10%; }
+/* --- Spectre --- */
+.spectre-section { background: var(--surface-gray); color: var(--primary); padding: 100px 10%; }
 .spectre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 80px; }
 .spectre-item { position: relative; padding-top: 40px; }
 .num { font-family: 'Playfair Display', serif; font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
@@ -635,18 +602,18 @@ body {
 .details-text h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; }
 .methods-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
 .methods-tags span { padding: 6px 16px; border: 1px solid #ddd; border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
-.info-card { background: #f7f5f2; padding: 50px; border-radius: 40px; }
+.info-card { background: var(--surface-cream); padding: 50px; border-radius: 40px; }
 .info-card ul { list-style: none; padding: 0; margin-top: 20px; }
 .info-card li { margin-bottom: 15px; font-size: 0.95rem; }
 
 /* --- Couple Section --- */
 .couple-detail { padding: 80px 0; }
-.couple-box { background: var(--primary); color: var(--white); padding: 80px; border-radius: 60px; position: relative; }
+.couple-box { background: var(--surface-cream-deep); color: var(--primary); padding: 80px; border-radius: 60px; position: relative; }
 .couple-box h2 { font-size: 3rem; margin-bottom: 40px; }
 .couple-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; opacity: 0.9; }
 
 /* --- Section Cheminement (Cadrage Image Corrigé) --- */
-.path-section { padding: 120px 0; background-color: var(--white); }
+.path-section { padding: 120px 0; background-color: var(--surface-cream); }
 .path-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 100px; align-items: center; }
 
 .path-image-container {
@@ -655,7 +622,7 @@ body {
     width: 100%;
     border-radius: 180px 40px 40px 40px; /* Forme organique */
     overflow: hidden; /* Empêche tout débordement de l'image */
-    background: #f4f1ee;
+    background: var(--surface-gray);
 }
 
 .path-image-container img {
@@ -689,7 +656,7 @@ body {
 /* --- Section Techniques Gallery --- */
 .techniques-gallery {
     padding: 120px 0;
-    background-color: #fdfcf9;
+    background-color: var(--bg-color);
 }
 
 .section-header {
@@ -712,7 +679,7 @@ body {
 }
 
 .tech-card {
-    background: var(--white);
+    background: var(--surface-cream);
     padding: 40px;
     border-radius: 30px;
     border: 1px solid #f0ede7;

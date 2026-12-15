@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import photoCredits from "../../data/ciel-nocturne-credits.json";
 ---
 
 <SiteLayout
@@ -22,7 +23,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     <main class="tree-container" id="main-layout">
         <section id="tree-canvas" aria-label="Arbre interactif">
             <div class="tree-landscapes" aria-hidden="true">
-                <img data-landscape="racines" class="is-visible" src="../img/arbre/racines.webp" width="1536" height="1024" alt="" fetchpriority="high">
+                <img data-landscape="racines" class="is-visible" src="../img/ciel-nocturne/racines.webp" width="3072" height="2048" alt="" fetchpriority="high">
             </div>
             <div id="ui-controls">
                 <a class="tree-view-link" href="arbre-panoramique.html">Vue panoramique</a>
@@ -31,6 +32,13 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
             <div id="nodes-container">
                 <svg id="tree-svg" aria-hidden="true"></svg>
             </div>
+            <p class="tree-photo-credit">
+                <a id="tree-photo-credit" href={photoCredits.racines.url} data-credits={JSON.stringify(photoCredits)} target="_blank" rel="noopener noreferrer">{photoCredits.racines.credit}</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+                <span aria-hidden="true">·</span>
+                <span>Recadrage et redimensionnement WebP</span>
+            </p>
             <div class="tree-minimap">
                 <p id="tree-minimap-title">Mini-carte</p>
                 <p id="tree-minimap-help" class="tree-minimap-help">Déplacez la vue avec les flèches. Appuyez sur Entrée pour revenir au nœud sélectionné.</p>

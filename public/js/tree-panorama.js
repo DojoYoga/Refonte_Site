@@ -40,7 +40,11 @@ const nodes = [];
 const edges = [];
 const root = buildNode(treeData);
 const camera = { yaw: root.yaw, pitch: root.pitch, fov: 63 * degree };
-const renderer = createPanoramaRenderer(background, new URL('../img/arbre/panorama.webp', import.meta.url).href);
+const panoramaSources = [8192, 4096, 2048].map((width) => ({
+    width,
+    url: new URL(`../img/ciel-nocturne/panorama-${width}.webp`, import.meta.url).href,
+}));
+const renderer = createPanoramaRenderer(background, panoramaSources);
 const hemisphere = createHemisphereMap(document.getElementById('hemisphere-map'), {
     onTurn: (yaw, pitch) => aim(yaw, pitch),
     onSelect: (node) => selectNode(node),

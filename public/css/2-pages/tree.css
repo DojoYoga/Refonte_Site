@@ -7,7 +7,7 @@
     grid-template-columns: minmax(0, 1fr) 400px;
     height: 100vh;
     height: 100dvh;
-    background-color: #faf6ed;
+    background-color: var(--bg-color);
     overflow: hidden;
     transition: grid-template-columns 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -31,7 +31,7 @@
     inset: 0;
     isolation: isolate;
     overflow: hidden;
-    background: #e4e6d5;
+    background: var(--surface-cream);
     pointer-events: none;
 }
 
@@ -57,7 +57,33 @@
 .tree-landscapes::after {
     content: "";
     z-index: 2;
-    background: radial-gradient(ellipse at center, rgba(255, 251, 237, 0.38), rgba(255, 251, 237, 0.16) 82%);
+    background: radial-gradient(ellipse at center, transparent 48%, rgba(12, 14, 24, 0.16));
+}
+
+.tree-photo-credit {
+    position: absolute;
+    z-index: 20;
+    bottom: clamp(12px, 2.4vw, 24px);
+    left: clamp(12px, 2.4vw, 24px);
+    max-width: calc(100% - clamp(7.5rem, 17vw, 11rem) - 3 * clamp(12px, 2.4vw, 24px));
+    margin: 0;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(12, 14, 24, 0.82);
+    color: var(--surface-cream);
+    font-size: 0.69rem;
+    overflow-wrap: anywhere;
+    cursor: default;
+}
+
+.tree-photo-credit a {
+    color: inherit;
+    text-underline-offset: 0.15em;
+}
+
+.tree-photo-credit a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .tree-back {
@@ -81,7 +107,7 @@
     padding: 10px 20px;
     border: 1px solid rgba(123, 101, 69, 0.25);
     border-radius: 50px;
-    background: #fffcf4;
+    background: var(--surface-cream);
     color: var(--text-color);
     cursor: pointer;
     font: 600 0.8rem/1.6 'Inter', sans-serif;
@@ -93,7 +119,7 @@
 }
 
 .tree-view-link:hover {
-    background: #f4e8d4;
+    background: var(--surface-gray-deep);
 }
 
 #nodes-container {
@@ -115,7 +141,7 @@
 
 .node {
     position: absolute;
-    background: #fffbf2;
+    background: var(--surface-cream);
     padding: 16px 28px;
     border-radius: 50px;
     box-shadow: 0 3px 14px rgba(62, 42, 24, 0.16);
@@ -144,20 +170,20 @@
 }
 
 .node.is-dimmed {
-    background: #f7f1e7;
+    background: var(--surface-gray);
     color: #504339;
     border-color: #b19d80;
 }
 
 .node[aria-current="true"] {
     border-color: #876334;
-    background: #fffdf6;
+    background: var(--surface-cream-deep);
     box-shadow: 0 4px 17px rgba(62, 42, 24, 0.22);
 }
 
 /* --- PANNEAU D'INFORMATION (SIDEBAR) --- */
 .info-panel {
-    background: #faf6ed;
+    background: var(--bg-color);
     padding: 60px;
     overflow-y: auto;
     border-left: 1px solid rgba(0, 0, 0, 0.05);
@@ -267,7 +293,7 @@
     padding: 8px;
     border: 1px solid rgba(81, 57, 34, 0.2);
     border-radius: 12px;
-    background: rgba(255, 250, 243, 0.94);
+    background: var(--surface-cream);
     box-shadow: 0 4px 16px rgba(45, 28, 17, 0.12);
     color: #4a3728;
     cursor: default;
@@ -294,7 +320,7 @@
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 6px;
-    background: #f0e8da;
+    background: var(--surface-gray);
     cursor: crosshair;
     touch-action: none;
     user-select: none;

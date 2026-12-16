@@ -32,9 +32,11 @@ const pathname = Astro.url.pathname;
   </head>
   <body class:list={["site-shell", bodyClass]}>
     <nav class="site-navigation" aria-label="Navigation principale">
-      <a href={home} class="back-link" aria-current={pathname === basePath || pathname === home ? "page" : undefined}>Accueil</a>
+      <div class="site-links">
+        <a href={home} class="back-link" aria-current={pathname === basePath || pathname === home ? "page" : undefined}>Accueil</a>
+        <slot name="navigation" />
+      </div>
       <a href={booking} class="site-booking-link" aria-current={pathname === booking ? "page" : undefined}>Prendre RDV</a>
-      <slot name="navigation" />
     </nav>
     <div class="site-content">
       <slot />

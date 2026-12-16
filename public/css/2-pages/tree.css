@@ -77,6 +77,13 @@
     z-index: 310;
 }
 
+@media (min-width: 861px) {
+    #ui-controls {
+        top: var(--site-control-top);
+        right: var(--site-navigation-gutter);
+    }
+}
+
 #toggle-mode {
     padding: 10px 20px;
     border: 1px solid var(--edge);
@@ -162,7 +169,7 @@
 /* --- PANNEAU D'INFORMATION (SIDEBAR) --- */
 .info-panel {
     background: linear-gradient(160deg, var(--surface), var(--surface-night) 50%, var(--bg-color));
-    padding: 60px;
+    padding: calc(var(--site-control-top) + 12px) 60px 60px;
     overflow-y: auto;
     border-left: 1px solid var(--edge);
     z-index: 1000;

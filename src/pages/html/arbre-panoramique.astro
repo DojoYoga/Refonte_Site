@@ -26,14 +26,6 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
                 <p id="panorama-help">Glissez pour tourner ou utilisez les flèches du clavier.</p>
             </header>
 
-            <p class="panorama-photo-credit">
-                <a href="https://noirlab.edu/public/images/noirlab2430b/" target="_blank" rel="noopener noreferrer">NOIRLab/NSF/AURA/E. Slawik/M. Zamani</a>
-                <span aria-hidden="true">·</span>
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-                <span aria-hidden="true">·</span>
-                <span>Redimensionnement WebP</span>
-            </p>
-
             <div class="panorama-map">
                 <p id="hemisphere-title">Hémisphère</p>
                 <p id="hemisphere-help" class="panorama-sr-only">Sélectionnez un point pour ouvrir son concept. Glissez sur la carte ou utilisez les flèches pour orienter la vue. La touche Entrée recentre sur le concept sélectionné.</p>
@@ -48,6 +40,12 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
                 <p id="panorama-text">Choisissez un concept pour poursuivre l’exploration.</p>
             </div>
             <div id="panorama-children" class="panorama-children"></div>
+            <details class="panorama-credits">
+                <summary>Crédits photo</summary>
+                <a href="https://noirlab.edu/public/images/noirlab2430b/" target="_blank" rel="noopener noreferrer">NOIRLab/NSF/AURA/E. Slawik/M. Zamani</a>
+                · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+                · Image redimensionnée et convertie en WebP
+            </details>
         </aside>
     </main>
 

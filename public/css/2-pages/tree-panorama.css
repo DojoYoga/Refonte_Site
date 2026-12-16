@@ -116,6 +116,13 @@
     box-shadow: 0 2px 12px rgba(3, 5, 18, 0.34);
 }
 
+@media (min-width: 861px) {
+    .panorama-control {
+        top: var(--site-control-top);
+        right: var(--site-navigation-gutter);
+    }
+}
+
 .panorama-control:hover,
 .panorama-child:hover {
     background: var(--surface-raised);
@@ -148,30 +155,21 @@
     font-weight: 500;
 }
 
-.panorama-photo-credit {
-    position: absolute;
-    z-index: 4;
-    right: var(--panorama-gutter);
-    bottom: calc(var(--panorama-gutter) + clamp(128px, 13vw, 187px) + 32px);
-    max-width: min(21rem, calc(100% - var(--panorama-gutter) * 2));
-    margin: 0;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: rgba(6, 10, 25, 0.88);
+.panorama-credits {
+    margin-top: 12px;
     color: var(--text-muted);
-    font-size: 0.69rem;
+    font-size: 0.75rem;
     overflow-wrap: anywhere;
-    cursor: default;
 }
 
-.panorama-photo-credit a {
-    color: inherit;
+.panorama-credits summary {
+    width: fit-content;
+    cursor: pointer;
+}
+
+.panorama-credits a {
+    color: var(--accent-ice);
     text-underline-offset: 0.15em;
-}
-
-.panorama-photo-credit a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
 }
 
 .panorama-node {
@@ -249,7 +247,8 @@
 .panorama-details {
     z-index: 5;
     left: var(--panorama-gutter);
-    width: min(26rem, 48vw);
+    /* Laisser le nœud central dégagé même si les crédits sont ouverts. */
+    width: min(26rem, calc(50% - var(--panorama-gutter) - 5rem));
     max-height: min(55svh, 29rem);
     overflow: auto;
     padding: clamp(17px, 2vw, 28px);
@@ -385,13 +384,6 @@
         width: clamp(128px, 33vw, 152px);
         padding: 7px;
         border-radius: 13px;
-    }
-
-    .panorama-photo-credit {
-        right: auto;
-        bottom: var(--panorama-gutter);
-        left: var(--panorama-gutter);
-        max-width: calc(100% - clamp(128px, 33vw, 152px) - var(--panorama-gutter) * 3);
     }
 
     #hemisphere-title {

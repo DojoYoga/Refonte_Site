@@ -13,6 +13,11 @@ const infoTitle = document.getElementById('info-title');
 const infoText = document.getElementById('info-text');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Keep one cell free for the 380px focus card beside a regular label.
+// The six directions give each of the three main families its own sector.
+const sector = 2 * Math.PI / 3;
+const reach = { x: 336, y: 272 };
+
 const nodes = [];
 const branches = [];
 let activeNode;
@@ -119,7 +124,7 @@ function revealLandscape(image) {
     for (const scene of landscapes.children) scene.classList.toggle('is-visible', scene === image);
 }
 
-function addNode(data, x, y, angle, spread, parent = null) {
+function addNode(data, x, y, angle, parent = null) {
     const element = document.createElement('button');
     element.type = 'button';
     element.className = 'node';
@@ -128,7 +133,7 @@ function addNode(data, x, y, angle, spread, parent = null) {
     element.style.top = `${y}px`;
 
     const node = {
-        data, element, x, y, angle, spread, parent,
+        data, element, x, y, angle, parent,
         depth: parent ? parent.depth + 1 : 0,
         expanded: false,
     };
@@ -180,15 +185,15 @@ function visitNode(node, animate = true) {
 }
 
 function expandNode(parent, children) {
-    const spread = parent.spread * 0.75;
+    // Reserve the same positions regardless of which family opens first.
+    const step = parent.depth === 0
+        ? 2 * Math.PI / children.length
+        : sector / Math.max(1, children.length - 1);
     children.forEach((child, index) => {
-        const angle = children.length === 1
-            ? parent.angle
-            : parent.angle + spread * (index / (children.length - 1) - 0.5);
-        // Space out the nodes that will later open onto more branches.
-        const distance = 235 + 30 * Object.keys(child.children).length;
-        const x = parent.x + Math.cos(angle) * distance;
-        const y = parent.y + Math.sin(angle) * distance;
+        const offset = index - (children.length - 1) / 2;
+        const angle = parent.angle + offset * step;
+        const x = parent.x + Math.cos(angle) * reach.x;
+        const y = parent.y + Math.sin(angle) * reach.y;
 
         const branch = createTreeBranch({
             fromX: parent.x,
@@ -197,10 +202,11 @@ function expandNode(parent, children) {
             toY: y,
             depth: parent.depth,
             index,
+            turn: Math.sign(offset),
         });
         branchLayer.appendChild(branch.element);
         branches.push(branch.path);
-        addNode(child, x, y, angle, spread * 0.8, parent);
+        addNode(child, x, y, angle, parent);
     });
 
     minimap.updateTree({ nodes, branches, activeNode });
@@ -214,5 +220,5 @@ focusButton.addEventListener('click', () => {
     visitNode(activeNode);
 });
 
-const root = addNode(treeData, viewCenter.x, viewCenter.y, 0, Math.PI * 2);
+const root = addNode(treeData, viewCenter.x, viewCenter.y, 0);
 visitNode(root, false);

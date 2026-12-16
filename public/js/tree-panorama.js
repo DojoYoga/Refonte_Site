@@ -1,4 +1,5 @@
 import { treeData } from './tree-data.js';
+import { branchRoute, buildPanoramaTree } from './tree-panorama-layout.js';
 import { createHemisphereMap } from './tree-hemisphere-map.js';
 import { cameraBasis, createPanoramaRenderer } from './tree-panorama-renderer.js';
 
@@ -7,29 +8,12 @@ const turn = Math.PI * 2;
 const highestPitch = 86 * degree;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 
-// Longitude and latitude of each concept on the upper hemisphere, in degrees.
-const coordinates = {
-    racines: [0, 10],
-    peur: [-36, 21],
-    anxiete: [-80, 36],
-    anticipation: [-151, 59],
-    perfectionnisme: [-68, 68],
-    phobies: [-124, 22],
-    traumatismes: [-106, 57],
-    bonheur: [39, 20],
-    gratitude: [80, 30],
-    'sens-de-vie': [113, 45],
-    'lien-social': [57, 62],
-    emotions: [157, 21],
-    colere: [201, 27],
-    tristesse: [151, 63],
-    joie: [245, 43],
-};
-
 const stage = document.getElementById('panorama-stage');
 const background = document.getElementById('panorama-background');
 const branchLayer = document.getElementById('panorama-branches');
 const nodeLayer = document.getElementById('panorama-nodes');
+const heading = stage.querySelector('.panorama-heading');
+const panels = document.querySelectorAll('.panorama-control, .panorama-map, .panorama-photo-credit, .panorama-details, .site-navigation a');
 const title = document.getElementById('panorama-title');
 const description = document.getElementById('panorama-text');
 const breadcrumb = document.getElementById('panorama-breadcrumb');
@@ -38,7 +22,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const nodes = [];
 const edges = [];
-const root = buildNode(treeData);
+const root = buildPanoramaTree(treeData);
 const camera = { yaw: root.yaw, pitch: root.pitch, fov: 63 * degree };
 const panoramaSources = [8192, 4096, 2048].map((width) => ({
     width,
@@ -53,14 +37,11 @@ const hemisphere = createHemisphereMap(document.getElementById('hemisphere-map')
 let activeNode;
 let width = 0;
 let height = 0;
+let reserved = [];
+let labelRadius = 0;
 let drag;
 let animation;
 let frame = 0;
-
-function direction(yaw, pitch) {
-    const horizontal = Math.cos(pitch);
-    return [Math.sin(yaw) * horizontal, Math.sin(pitch), Math.cos(yaw) * horizontal];
-}
 
 function wrappedYaw(yaw) {
     return ((yaw % turn) + turn) % turn;
@@ -68,15 +49,6 @@ function wrappedYaw(yaw) {
 
 function shortestTurn(from, to) {
     return wrappedYaw(to - from + Math.PI) - Math.PI;
-}
-
-function buildNode(data, parent = null) {
-    const [longitude, latitude] = coordinates[data.landscape];
-    const yaw = longitude * degree;
-    const pitch = latitude * degree;
-    const node = { data, parent, yaw, pitch, direction: direction(yaw, pitch) };
-    node.children = Object.values(data.children).map((child) => buildNode(child, node));
-    return node;
 }
 
 function makeButton(label, className) {
@@ -90,6 +62,7 @@ function makeButton(label, className) {
 function addNode(node) {
     if (node.button) return;
     node.button = makeButton(node.data.title, 'panorama-node');
+    node.button.title = node.data.title;
     node.button.hidden = true;
     node.button.addEventListener('click', () => selectNode(node));
     nodeLayer.appendChild(node.button);
@@ -98,18 +71,7 @@ function addNode(node) {
 }
 
 function addBranch(from, to) {
-    const yawDelta = shortestTurn(from.yaw, to.yaw);
-    const pitchDelta = to.pitch - from.pitch;
-    const steps = Math.max(12, Math.ceil((Math.abs(yawDelta) + Math.abs(pitchDelta)) / (3 * degree)));
-    // The branch reaching the far side of the dome runs lower, below the nearer forks.
-    const arch = Math.abs(yawDelta) > 100 * degree ? -11 * degree : 5 * degree;
-    const route = Array.from({ length: steps + 1 }, (_, step) => {
-        const progress = step / steps;
-        return {
-            yaw: from.yaw + yawDelta * progress,
-            pitch: Math.max(0, from.pitch + pitchDelta * progress + arch * Math.sin(Math.PI * progress)),
-        };
-    });
+    const route = branchRoute(from, to);
     const group = document.createElementNS(svgNamespace, 'g');
     group.classList.add('panorama-edge');
     group.classList.toggle('is-root', from === root);
@@ -119,7 +81,7 @@ function addBranch(from, to) {
     path.classList.add('panorama-branch');
     group.append(halo, path);
     branchLayer.appendChild(group);
-    edges.push({ from, to, route, points: route.map(({ yaw, pitch }) => direction(yaw, pitch)), group, halo, path });
+    edges.push({ from, to, route, group, halo, path });
 }
 
 function updateDetails(node, ancestors) {
@@ -206,8 +168,8 @@ function drawBranches(basis, focal) {
     for (const edge of edges) {
         let drawing = false;
         let traced = '';
-        for (const point of edge.points) {
-            const projected = project(point, basis, focal);
+        for (const { direction } of edge.route) {
+            const projected = project(direction, basis, focal);
             if (!projected) {
                 drawing = false;
                 continue;
@@ -218,6 +180,12 @@ function drawBranches(basis, focal) {
         edge.halo.setAttribute('d', traced);
         edge.path.setAttribute('d', traced);
     }
+}
+
+function fitsInView({ x, y }, halfWidth, halfHeight) {
+    return x >= halfWidth && x <= width - halfWidth && y >= halfHeight && y <= height - halfHeight
+        && !reserved.some(box => x + halfWidth > box.left && x - halfWidth < box.right
+            && y + halfHeight > box.top && y - halfHeight < box.bottom);
 }
 
 function draw(timestamp) {
@@ -239,9 +207,11 @@ function draw(timestamp) {
     drawBranches(basis, focal);
     for (const node of nodes) {
         const point = project(node.direction, basis, focal);
-        const visible = point && point.x >= 24 && point.x <= width - 24 && point.y >= 28 && point.y <= height - 28;
+        const visible = point && fitsInView(point, 12, 12);
         node.button.hidden = !visible;
         if (visible) {
+            // Keep the junction clickable at the edge, even if its label would be clipped.
+            node.button.classList.toggle('is-marker', !fitsInView(point, labelRadius, 24));
             node.button.style.left = `${point.x}px`;
             node.button.style.top = `${point.y}px`;
         }
@@ -300,7 +270,29 @@ function resize() {
     scheduleDraw();
 }
 
+// Measure panels only when they resize, never during camera rotation.
+function measurePanels() {
+    const origin = stage.getBoundingClientRect();
+    const bounds = element => {
+        const rect = element.getBoundingClientRect();
+        return {
+            left: rect.left - origin.left, right: rect.right - origin.left,
+            top: rect.top - origin.top, bottom: rect.bottom - origin.top,
+        };
+    };
+    const header = bounds(heading);
+    branchLayer.style.setProperty('--title-left', `${header.left - 10}px`);
+    branchLayer.style.setProperty('--title-right', `${header.right + 10}px`);
+    branchLayer.style.setProperty('--title-bottom', `${header.bottom + 5}px`);
+
+    labelRadius = 4.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    reserved = [header, ...Array.from(panels, bounds)];
+    scheduleDraw();
+}
+
 new ResizeObserver(resize).observe(stage);
+const panelObserver = new ResizeObserver(measurePanels);
+for (const element of [stage, heading, ...panels]) panelObserver.observe(element);
 title.tabIndex = -1;
 addNode(root);
 selectNode(root, false, false);

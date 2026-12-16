@@ -115,12 +115,13 @@ function addReveal(artwork, defs, path, from, to, id) {
     }).catch(() => {});
 }
 
-export function createTreeBranch({ fromX, fromY, toX, toY, depth, index }) {
+export function createTreeBranch({ fromX, fromY, toX, toY, depth, index, turn }) {
     const id = `tree-branch-${branchId++}`;
     const from = { x: fromX, y: fromY };
     const to = { x: toX, y: toY };
-    const side = (depth + index) % 2 === 0 ? 1 : -1;
-    const curve = makeCurve(from, to, side * (0.13 + (index % 3) * 0.025));
+    // Bend the two outer branches away from their siblings at the fork.
+    const side = turn || ((depth + index) % 2 === 0 ? 1 : -1);
+    const curve = makeCurve(from, to, side * (turn ? 0.135 : 0.065));
     const { first, second } = curve;
     const path = `M ${fromX} ${fromY} C ${first.x} ${first.y} ${second.x} ${second.y} ${toX} ${toY}`;
     const width = Math.max(3, 6 - depth * 1.5);

@@ -4,33 +4,54 @@
 
 /* 1. ÉTAT CACHÉ (Par défaut) */
 .method-card {
-    background: var(--surface-sage);
+    width: 70%;
+    padding: clamp(24px, 5vw, 60px);
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    box-shadow: 0 12px 40px #0104164d;
     opacity: 0;
     transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, opacity, filter;
 }
 
 .method-card:nth-child(even) {
-    background: var(--surface-clay);
+    background: var(--surface-violet);
 }
+
+.method-card h3 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.method-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+.step-number { color: var(--accent-ice); }
+.method-card:nth-child(even) .step-number { color: var(--accent); }
 
 /* 2. VARIATIONS DES DÉPARTS */
 .method-card[data-anim="slide-left"] { transform: translateX(-200px) rotate(-8deg); }
 .method-card[data-anim="expand"] { transform: scale(0.4); filter: blur(15px); }
 .method-card[data-anim="depth"] {
+    width: 75%;
     transform: translateZ(-800px) scale(0.5);
     filter: brightness(0);
 }
 .method-card[data-anim="slide-right"] { transform: translateX(200px) rotate(8deg); }
-.method-card[data-anim="reveal"] { transform: rotateX(90deg); transform-origin: top; }
+.method-card[data-anim="reveal"] { transform: rotateX(75deg); transform-origin: top; }
 .method-card[data-anim="aggregate"] {
-    transform: scale(3);
-    filter: blur(50px);
-    letter-spacing: 30px; 
+    transform: scale(1.15);
+    filter: blur(14px);
+    letter-spacing: 0.06em;
 }
 .method-card[data-anim="focus"] {
-    background: var(--surface-night);
-    color: var(--surface-sage);
+    width: 85%;
+    background: linear-gradient(140deg, var(--surface-violet), var(--surface-night));
+    border-color: var(--accent);
     transform: scale(1.1);
     filter: blur(25px) saturate(0);
 }
@@ -43,7 +64,17 @@
     letter-spacing: normal !important; /* Indispensable pour la carte 06 */
 }
 
-/* 4. ANIMATIONS DE FLOTTEMENT (Une fois visible) */
-.method-card[data-anim="aggregate"].is-visible { 
-    animation: float-Scale 4s ease-in-out infinite alternate 1.5s; 
+@media (max-width: 700px), (prefers-reduced-motion: reduce) {
+    .method-flow .method-card[data-anim] {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        letter-spacing: normal;
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .method-flow .method-card[data-anim] { width: 100%; }
 }

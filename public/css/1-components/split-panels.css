@@ -31,18 +31,31 @@
 
 .split-side:hover { flex: 1.4; }
 
-.side-solo { background-color: var(--accent-solo); }
-.side-couple { background-color: var(--text-color); color: var(--surface-sage); }
-.side-diagnostic { background-color: var(--accent-couple-light); }
-.side-methode { background-color: var(--text-color); color: var(--surface-sage); }
-.side-rdv { background-color: var(--accent-couple-dark); }
+.side-solo, .side-diagnostic {
+    --panel-accent: var(--accent-ice);
+    background: radial-gradient(ellipse at 12% 100%, #133d59, transparent 75%), var(--surface);
+}
 
-:is(.side-couple, .side-methode) .btn-minimal { color: inherit; }
+.side-couple, .side-methode {
+    --panel-accent: #d3baff;
+    background: radial-gradient(ellipse at 88% 100%, #412862, transparent 75%), var(--surface-violet);
+}
 
-@media (max-width: 860px) {
-    .couple-choice {
-        background-color: var(--accent-couple-light);
-    }
+.couple-choice .split-side::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: var(--stars);
+    opacity: 0.6;
+}
+
+.split-side p { color: var(--text-muted); }
+.split-side .btn-minimal { color: var(--panel-accent); }
+
+.split-side:focus-visible {
+    outline-offset: -5px;
+    outline-color: var(--panel-accent);
 }
 
 @media (max-width: 640px) {

@@ -51,23 +51,23 @@ function drawStem(group, samples, fill) {
     const sheen = trace(samples.slice(1, -1), (index) => -0.43 + 0.11 * Math.sin(index * 0.5));
 
     group.append(
-        svg('path', { d: silhouette, fill, stroke: '#fff2d6', 'stroke-opacity': 0.8, 'stroke-width': 2.3, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }),
-        svg('path', { d: `M ${sheen}`, fill: 'none', stroke: '#e7c2a0', 'stroke-width': 0.85, 'stroke-linecap': 'round', opacity: 0.63 }),
+        svg('path', { d: silhouette, fill, stroke: 'var(--surface-night)', 'stroke-opacity': 0.65, 'stroke-width': 2.3, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }),
+        svg('path', { d: `M ${sheen}`, fill: 'none', stroke: 'var(--text-color)', 'stroke-width': 0.85, 'stroke-linecap': 'round', opacity: 0.63 }),
     );
 }
 
 function defineLeaf(defs, id) {
     const leafPaint = svg('linearGradient', { id: `${id}-leaf-color`, x1: 0, y1: 0, x2: 1, y2: 1 });
-    leafPaint.append(svg('stop', { 'stop-color': '#a7b280' }), svg('stop', { offset: 1, 'stop-color': '#637a58' }));
+    leafPaint.append(svg('stop', { 'stop-color': 'var(--accent)' }), svg('stop', { offset: 1, 'stop-color': 'var(--accent-ice)' }));
     defs.append(leafPaint);
 
     const leaf = svg('g', { id: `${id}-leaf` });
     leaf.append(
         svg('path', {
             d: 'M 0 0 C 2 -5 7 -8 16 -7 C 12 -1 7 3 0 0 Z',
-            fill: `url(#${id}-leaf-color)`, stroke: '#53664a', 'stroke-width': 0.64,
+            fill: `url(#${id}-leaf-color)`, stroke: 'var(--surface-night)', 'stroke-width': 0.64,
         }),
-        svg('path', { d: 'M 1 0 Q 7 -3 13 -5.7', fill: 'none', stroke: '#e2e6c6', 'stroke-width': 0.63 }),
+        svg('path', { d: 'M 1 0 Q 7 -3 13 -5.7', fill: 'none', stroke: 'var(--surface-raised)', 'stroke-width': 0.63 }),
     );
     defs.append(leaf);
 }
@@ -77,8 +77,8 @@ function drawTwig(point, direction, size, id) {
     const twig = svg('g', { transform: `translate(${point.x} ${point.y}) rotate(${rotation}) scale(${size} ${size * direction})` });
     const stem = 'M 0 0 C 10 -2 14 -12 23 -18';
     twig.append(
-        svg('path', { d: stem, fill: 'none', stroke: '#fff4dc', 'stroke-width': 2.5, 'stroke-opacity': 0.72, 'stroke-linecap': 'round' }),
-        svg('path', { d: stem, fill: 'none', stroke: '#765941', 'stroke-width': 1.35, 'stroke-linecap': 'round' }),
+        svg('path', { d: stem, fill: 'none', stroke: 'var(--surface-night)', 'stroke-width': 2.5, 'stroke-opacity': 0.65, 'stroke-linecap': 'round' }),
+        svg('path', { d: stem, fill: 'none', stroke: 'var(--accent-ice)', 'stroke-width': 1.35, 'stroke-linecap': 'round' }),
         svg('use', { href: `#${id}-leaf`, transform: 'translate(12 -8) rotate(22) scale(0.9)' }),
         svg('use', { href: `#${id}-leaf`, transform: 'translate(23 -18) rotate(-55) scale(0.78)' }),
     );
@@ -123,7 +123,7 @@ export function createTreeBranch({ fromX, fromY, toX, toY, depth, index }) {
     const curve = makeCurve(from, to, side * (0.13 + (index % 3) * 0.025));
     const { first, second } = curve;
     const path = `M ${fromX} ${fromY} C ${first.x} ${first.y} ${second.x} ${second.y} ${toX} ${toY}`;
-    const width = Math.max(6, 12 - depth * 2.5);
+    const width = Math.max(3, 6 - depth * 1.5);
     const samples = sampleCurve(curve, width, 0.32, index);
     const element = svg('g', { class: 'tree-branch', 'aria-hidden': 'true' });
     const defs = svg('defs');
@@ -132,7 +132,7 @@ export function createTreeBranch({ fromX, fromY, toX, toY, depth, index }) {
         id: `${id}-bark`, gradientUnits: 'userSpaceOnUse', x1: fromX, y1: fromY, x2: toX, y2: toY,
     });
 
-    for (const [offset, color] of [[0, '#6b4c38'], [0.36, '#a17a59'], [0.7, '#8e684d'], [1, '#6b4c38']]) {
+    for (const [offset, color] of [[0, 'var(--accent-ice)'], [1, 'var(--accent)']]) {
         gradient.append(svg('stop', { offset, 'stop-color': color }));
     }
     defs.append(gradient);

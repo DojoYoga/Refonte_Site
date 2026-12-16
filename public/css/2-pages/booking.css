@@ -22,14 +22,15 @@
     font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--text-color);
+    color: var(--accent-ice);
 }
 
 .calendly-wrapper {
-    background: var(--surface-sage);
+    background: var(--surface);
+    border: 1px solid var(--edge);
     border-radius: 30px;
     padding: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.03);
+    box-shadow: 0 20px 60px #01041666;
     overflow: hidden;
     width: 100%;
     /* Assure la visibilité du widget Calendly */
@@ -38,7 +39,7 @@
 
 /* Ajustement pour le widget Calendly interne */
 .calendly-inline-widget {
-    min-width: 320px; 
+    min-width: 0;
     height: 100%;
 }
 

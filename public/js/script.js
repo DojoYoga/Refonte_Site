@@ -1,6 +1,6 @@
 /**
  * CONFIGURATION DE L'ARBRE DE DÉCISION
- * impact: influence sur le cardio (positif = accélération/rouge, négatif = ralentissement/vert)
+ * impact: influence sur le cardio (positif = accélération, négatif = ralentissement)
  */
 const tree = {
     start: { 
@@ -119,9 +119,9 @@ function applyPulse(val) {
     pulseAnimation.playbackRate = targetSpeed;
 
     // 3. Gestion de la couleur et du MESSAGE
-    let color = "#83c447";
-    if (val > 4) color = "#ecca06";
-    if (val > 7) color = "#ff4757";
+    let color = "var(--pulse-calm)";
+    if (val > 4) color = "var(--pulse-elevated)";
+    if (val > 7) color = "var(--pulse-high)";
     
     pulseLine.style.stroke = color;
 

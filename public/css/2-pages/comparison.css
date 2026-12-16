@@ -1,0 +1,70 @@
+/* --- Section Techniques Gallery --- */
+.techniques-gallery {
+    padding: 120px 0;
+    background-color: var(--surface-night);
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-header .sub-title {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.7rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.techniques-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 30px;
+}
+
+.tech-card {
+    background: var(--surface);
+    padding: clamp(25px, 3vw, 40px);
+    border-radius: 30px;
+    border: 1px solid var(--edge);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;
+}
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--accent);
+}
+
+.tech-num {
+    font-family: var(--site-font);
+    font-size: 1.2rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.tech-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    line-height: 1.2;
+}
+
+.tech-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Ajustement Mobile */
+@media (max-width: 768px) {
+    .techniques-gallery { padding: 80px 0; }
+    .tech-card { min-height: auto; }
+}

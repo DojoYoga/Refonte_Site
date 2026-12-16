@@ -23,15 +23,20 @@
     font-weight: 600;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    border: 1px solid color-mix(in srgb, var(--text-color) 45%, transparent);
+    border: 1px solid var(--edge);
     border-radius: 50px;
-    background-color: var(--surface-sage);
+    background: color-mix(in srgb, var(--surface-night) 88%, transparent);
     transition: var(--transition-bounce);
 }
 
+.back-link:hover,
+.back-link[aria-current="page"] {
+    background-color: var(--surface-raised);
+    border-color: var(--accent-ice);
+    color: var(--accent-ice);
+}
+
 .back-link:hover {
-    background-color: var(--text-color);
-    color: var(--surface-sage);
     transform: scale(1.05);
 }
 
@@ -64,20 +69,38 @@
     text-transform: none;
     text-align: center;
     text-wrap: balance;
-    box-shadow: 0 2px 8px rgba(33, 58, 51, 0.12);
+    box-shadow: 0 3px 14px #02061b40;
     pointer-events: auto;
 }
 
 .site-navigation .site-booking-link {
-    border: 1px solid var(--text-color);
+    border: 1px solid transparent;
     border-radius: 999px;
-    background: var(--surface-clay);
+    color: var(--bg-color);
+    background: var(--accent);
+    transition: var(--transition-bounce);
+}
+
+.site-navigation .site-booking-link:hover {
+    background: var(--accent-ice);
+    box-shadow: 0 0 22px #91e5f740;
 }
 
 .site-navigation a:focus-visible {
-    outline: 2px solid var(--surface-sage);
+    outline: 2px solid var(--accent-ice);
     outline-offset: 3px;
-    box-shadow: 0 0 0 7px var(--text-color);
+    box-shadow: 0 0 0 7px var(--surface-night);
+}
+
+@media (max-width: 860px) {
+    .site-navigation {
+        width: 100%;
+        flex-flow: row wrap;
+    }
+
+    .site-navigation a {
+        font-size: 0.8rem;
+    }
 }
 
 @media (min-width: 861px) {
@@ -126,7 +149,7 @@
     font-weight: 600;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--text-color);
+    color: var(--accent-ice);
     cursor: pointer;
     text-decoration: none;
     z-index: 1;

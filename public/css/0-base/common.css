@@ -2,17 +2,18 @@
    1. VARIABLES & RESET
    ========================================================================== */
 :root {
-    --surface-night: #121725;
-    --surface-sage: #d3e2d2;
-    --surface-clay: #edc6b2;
-    --text-color: #213a33;
-    --surface-sage-deep: color-mix(in srgb, var(--surface-sage) 86%, var(--text-color));
-    --bg-color: var(--surface-sage);
-    --accent-couple: var(--surface-sage-deep);
-    --accent-couple-light: var(--surface-sage);
-    --accent-couple-dark: var(--surface-sage-deep);
-    --accent-solo: var(--surface-clay);
-    --accent-quiz: var(--surface-clay);
+    color-scheme: dark;
+    --bg-color: #060a19;
+    --surface-night: #0b1127;
+    --surface: #111b38;
+    --surface-raised: #1c2a50;
+    --surface-violet: #211c43;
+    --text-color: #f5f6ff;
+    --text-muted: #c1cae6;
+    --accent: #b7adff;
+    --accent-ice: #91e5f7;
+    --edge: rgba(171, 193, 255, 0.3);
+    --stars: url("../../img/etoiles.svg");
     --site-font: 'Playfair Display', Georgia, serif;
     --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -30,6 +31,12 @@
 body {
     font-family: var(--site-font);
     background-color: var(--bg-color);
+    background-image:
+        var(--stars),
+        radial-gradient(ellipse at 86% 0, #241f4b 0, transparent 55%),
+        radial-gradient(ellipse at 0 75%, #0c2640 0, transparent 48%);
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size: auto, 100% 100vh, 100% 110vh;
     color: var(--text-color);
     margin: 0;
     line-height: 1.6;
@@ -38,6 +45,13 @@ body {
 }
 
 button, input, select, textarea { font-family: inherit; }
+
+::selection { background: var(--accent); color: var(--bg-color); }
+
+:focus-visible {
+    outline: 2px solid var(--accent-ice);
+    outline-offset: 4px;
+}
 
 h1, h2, h3 {
     font-weight: 400; 

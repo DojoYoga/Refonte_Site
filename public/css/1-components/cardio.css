@@ -53,7 +53,7 @@
 
 .mini-pulse-path {
     fill: none;
-    stroke: #2c2c2c;
+    stroke: var(--accent-ice);
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -65,7 +65,7 @@
 
 /* --- CHANGEMENT DU RYTHME ET COULEUR AU SURVOL DU BOUTON --- */
 .btn-cardio:hover .mini-pulse-path {
-    stroke: #83c447;
+    stroke: var(--accent);
     animation-duration: 1.2s; /* Accélération du rythme */
 }
 

@@ -4,7 +4,6 @@ interface Props {
   styles?: string[];
   viewport?: string;
   bodyClass?: string;
-  bodyStyle?: string;
 }
 
 const {
@@ -12,7 +11,6 @@ const {
   styles = [],
   viewport = "width=device-width, initial-scale=1.0",
   bodyClass,
-  bodyStyle,
 } = Astro.props;
 
 const basePath = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -24,6 +22,7 @@ const pathname = Astro.url.pathname;
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#060a19">
     <meta name="viewport" content={viewport}>
     <title>{title}</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
@@ -31,7 +30,7 @@ const pathname = Astro.url.pathname;
     <link rel="stylesheet" href={`${basePath}css/0-base/style.css`}>
     {styles.map((href) => <link rel="stylesheet" href={href}>)}
   </head>
-  <body class:list={["site-shell", bodyClass]} style={bodyStyle}>
+  <body class:list={["site-shell", bodyClass]}>
     <nav class="site-navigation" aria-label="Navigation principale">
       <a href={home} class="back-link" aria-current={pathname === basePath || pathname === home ? "page" : undefined}>Accueil</a>
       <a href={booking} class="site-booking-link" aria-current={pathname === booking ? "page" : undefined}>Prendre RDV</a>

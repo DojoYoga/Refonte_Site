@@ -8,7 +8,6 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     styles={[
         "../css/1-components/cards.css",
     ]}
-    bodyStyle="background-color: var(--accent-couple); margin: 0;"
 >
     <Fragment slot="navigation">
         <a href="quiz-couple.html" class="back-link">Faire le quiz</a>
@@ -16,56 +15,56 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
         <a href="comparison.html" class="back-link" title="Psychologue ou thérapeute ?">Psy ou thérapeute&nbsp;?</a>
     </Fragment>
 
-    <main style="padding: 48px 20px 60px;">
+    <main style="padding: 48px 20px 60px; overflow-x: clip;">
         <section style="max-width: 900px; margin: 0 auto;">
             
             <header style="text-align: center; margin-bottom: 80px;">
-                <span style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem; opacity: 0.6;">Approche Thérapeutique</span>
-                <h1 style="font-size: 3rem; margin-top: 10px;">Retrouver l'équilibre ensemble.</h1>
+                <span style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem; color: var(--accent-ice);">Approche Thérapeutique</span>
+                <h1 style="font-size: clamp(2.1rem, 5vw, 3rem); margin-top: 10px;">Retrouver l'équilibre ensemble.</h1>
             </header>
 
             <div class="method-flow" style="display: flex; flex-direction: column; gap: 120px; position: relative; perspective: 1200px;">
     
-                <div class="method-card" data-anim="slide-left" style="width: 70%; padding: 60px; border-radius: 80px 80px 80px 10px; align-self: flex-start; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                <div class="method-card" data-anim="slide-left" style="border-radius: 80px 80px 80px 10px; align-self: flex-start; position: relative;">
                     <span class="step-number">01</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">L'Écoute Active</h3>
-                    <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Une approche centrée sur la personne où chaque mot trouve sa place sans jugement. Nous identifions ensemble les blocages profonds.</p>
+                    <h3>L'Écoute Active</h3>
+                    <p>Une approche centrée sur la personne où chaque mot trouve sa place sans jugement. Nous identifions ensemble les blocages profonds.</p>
                 </div>
 
-                <div class="method-card" data-anim="expand" style="width: 70%; padding: 60px; border-radius: 80px 80px 10px 80px; align-self: flex-end; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                <div class="method-card" data-anim="expand" style="border-radius: 80px 80px 10px 80px; align-self: flex-end; position: relative;">
                     <span class="step-number">02</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Communication Non-Violente</h3>
-                    <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Apprendre à exprimer ses besoins plutôt que ses reproches. Un outil puissant pour transformer les conflits en opportunités de connexion.</p>
+                    <h3>Communication Non-Violente</h3>
+                    <p>Apprendre à exprimer ses besoins plutôt que ses reproches. Un outil puissant pour transformer les conflits en opportunités de connexion.</p>
                 </div>
 
-                <div class="method-card" data-anim="depth" style="width: 75%; padding: 60px; border-radius: 50px; align-self: center; position: relative; text-align: center;">
+                <div class="method-card" data-anim="depth" style="border-radius: 50px; align-self: center; position: relative; text-align: center;">
                     <span class="step-number">03</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Un Espace de Sécurité</h3>
-                    <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Le cabinet est un sanctuaire neutre. Ici, le temps ralentit pour permettre une introspection sincère et protégée.</p>
+                    <h3>Un Espace de Sécurité</h3>
+                    <p>Le cabinet est un sanctuaire neutre. Ici, le temps ralentit pour permettre une introspection sincère et protégée.</p>
                 </div>
 
-                <div class="method-card" data-anim="slide-right" style="width: 70%; padding: 60px; border-radius: 80px 10px 80px 80px; align-self: flex-start; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                <div class="method-card" data-anim="slide-right" style="border-radius: 80px 10px 80px 80px; align-self: flex-start; position: relative;">
                     <span class="step-number">04</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Analyse des Schémas</h3>
-                    <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Comprendre pourquoi certaines situations se répètent. Nous déconstruisons les mécanismes automatiques qui ne vous servent plus.</p>
+                    <h3>Analyse des Schémas</h3>
+                    <p>Comprendre pourquoi certaines situations se répètent. Nous déconstruisons les mécanismes automatiques qui ne vous servent plus.</p>
                 </div>
 
-                <div class="method-card" data-anim="reveal" style="width: 70%; padding: 60px; border-radius: 10px 80px 80px 80px; align-self: flex-end; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                <div class="method-card" data-anim="reveal" style="border-radius: 10px 80px 80px 80px; align-self: flex-end; position: relative;">
                     <span class="step-number">05</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Intelligence Émotionnelle</h3>
-                    <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Accueillir ses émotions sans se laisser submerger. Développer des outils pour réguler le stress et l'anxiété au quotidien.</p>
+                    <h3>Intelligence Émotionnelle</h3>
+                    <p>Accueillir ses émotions sans se laisser submerger. Développer des outils pour réguler le stress et l'anxiété au quotidien.</p>
                 </div>
 
-                <div class="method-card" data-anim="aggregate" style="width: 70%; padding: 60px; border-radius: 80px 80px 10px 80px; align-self: flex-end; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                <div class="method-card" data-anim="aggregate" style="border-radius: 80px 80px 10px 80px; align-self: flex-end; position: relative;">
                     <span class="step-number">06</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Communication Non-Violente</h3>
+                    <h3>Communication Non-Violente</h3>
                     <p>Apprendre à exprimer ses besoins plutôt que ses reproches...</p>
                 </div>
 
-                <div class="method-card" data-anim="focus" style="width: 85%; padding: 60px; border-radius: 40px; align-self: center; position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                <div class="method-card" data-anim="focus" style="border-radius: 40px; align-self: center; position: relative; text-align: center;">
                     <span class="step-number">07</span>
-                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Solutions Concrètes</h3>
-                    <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9;">Au-delà de l'analyse, nous mettons en place des exercices pratiques à appliquer au quotidien pour des changements durables.</p>
+                    <h3>Solutions Concrètes</h3>
+                    <p>Au-delà de l'analyse, nous mettons en place des exercices pratiques à appliquer au quotidien pour des changements durables.</p>
                 </div>
 
             </div>

@@ -5,9 +5,8 @@
 .modern-theme {
     background-color: var(--bg-color);
     --primary: var(--text-color);
-    --accent: #6d6050;
+    --accent: var(--surface-night);
     margin: 0;
-    font-family: 'Inter', sans-serif;
 }
 
 /* --- Animations (Keyframes) --- */
@@ -36,6 +35,7 @@
     display: flex; 
     align-items: center; 
     padding: 100px 10%; 
+    background: var(--surface-sage);
 }
 
 .hero-modern h1 { 
@@ -56,7 +56,6 @@
 .reveal-text:nth-child(2) { animation-delay: 0.4s; }
 
 .hero-modern .italic { 
-    font-family: 'Playfair Display', serif; 
     font-style: italic; 
     color: var(--accent); 
     display: inline-block;
@@ -69,7 +68,7 @@
     padding-left: 30px; 
     border-left: 1px solid var(--accent); 
     font-size: 1.1rem; 
-    color: #555;
+    color: var(--primary);
     opacity: 0;
     animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     animation-delay: 0.8s;
@@ -94,19 +93,15 @@
     overflow: hidden;
 }
 
-.side-solo { background: var(--surface-gray); color: var(--primary); }
-.side-couple { background: var(--surface-cream); color: var(--primary); }
-
 .split-side h2 { font-size: 2.5rem; margin: 15px 0; transition: transform 0.4s ease; }
-.split-side span { letter-spacing: 4px; font-size: 0.8rem; opacity: 0.7; }
 
 .split-side:hover h2 { transform: scale(1.05); }
 
 /* --- Spectre --- */
-.spectre-section { background: var(--surface-gray); color: var(--primary); padding: 100px 10%; }
+.spectre-section { background: var(--surface-clay); color: var(--primary); padding: 100px 10%; }
 .spectre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 80px; }
 .spectre-item { position: relative; padding-top: 40px; }
-.num { font-family: 'Playfair Display', serif; font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
+.num { font-family: var(--site-font); font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
 .spectre-item h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent); }
 
 /* --- Details & Cartes --- */
@@ -115,19 +110,19 @@
 .details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 100px; align-items: center; }
 .details-text h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; }
 .methods-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
-.methods-tags span { padding: 6px 16px; border: 1px solid #ddd; border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
-.info-card { background: var(--surface-cream); padding: 50px; border-radius: 40px; }
+.methods-tags span { padding: 6px 16px; border: 1px solid var(--surface-sage-deep); border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-card { background: var(--surface-clay); padding: 50px; border-radius: 40px; }
 .info-card ul { list-style: none; padding: 0; margin-top: 20px; }
 .info-card li { margin-bottom: 15px; font-size: 0.95rem; }
 
 /* --- Couple Section --- */
-.couple-detail { padding: 80px 0; }
-.couple-box { background: var(--surface-cream-deep); color: var(--primary); padding: 80px; border-radius: 60px; position: relative; }
+.couple-detail { padding: 80px 0; background: var(--surface-clay); }
+.couple-box { background: var(--text-color); color: var(--surface-sage); padding: 80px; border-radius: 60px; position: relative; }
 .couple-box h2 { font-size: 3rem; margin-bottom: 40px; }
 .couple-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; opacity: 0.9; }
 
 /* --- Section Cheminement --- */
-.path-section { padding: 120px 0; background-color: var(--surface-cream); }
+.path-section { padding: 120px 0; background-color: var(--surface-sage); }
 .path-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 100px; align-items: center; }
 
 .path-image-container {
@@ -136,7 +131,7 @@
     width: 100%;
     border-radius: 180px 40px 40px 40px; 
     overflow: hidden; 
-    background: var(--surface-gray);
+    background: var(--surface-sage);
 }
 
 .path-image-container img {
@@ -150,7 +145,7 @@
 .commitments { display: grid; grid-template-columns: 1fr; gap: 30px; margin: 40px 0; }
 .commitments .item h4 { font-size: 0.9rem; text-transform: uppercase; margin-bottom: 8px; color: var(--primary); }
 .commitments .item p { font-size: 0.95rem; color: #666; line-height: 1.5; }
-.final-note { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: var(--primary); margin-top: 50px; }
+.final-note { font-family: var(--site-font); font-size: 1.3rem; font-style: italic; color: var(--primary); margin-top: 50px; }
 
 /* --- Footer & Pills --- */
 .footer-cta-modern { padding: 100px 0; text-align: center; }

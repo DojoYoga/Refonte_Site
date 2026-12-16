@@ -2,31 +2,33 @@
    1. VARIABLES & RESET
    ========================================================================== */
 :root {
-    --bg-color: #f7f4ed;
-    --surface-cream: #fcfaf4;
-    --surface-cream-deep: #f0ece3;
-    --surface-gray: #ecedea;
-    --surface-gray-deep: #e4e6e4;
-    --text-color: #2C2C2C;
-    --accent-couple: var(--surface-cream-deep);
-    --accent-couple-light: var(--surface-gray);
-    --accent-couple-dark: var(--surface-gray-deep);
-    --accent-solo: var(--surface-gray);
-    --accent-quiz: var(--surface-cream-deep);
-    --accent-success: #83c447;
-    --white: #FFFFFF;
+    --surface-night: #121725;
+    --surface-sage: #d3e2d2;
+    --surface-clay: #edc6b2;
+    --text-color: #213a33;
+    --surface-sage-deep: color-mix(in srgb, var(--surface-sage) 86%, var(--text-color));
+    --bg-color: var(--surface-sage);
+    --accent-couple: var(--surface-sage-deep);
+    --accent-couple-light: var(--surface-sage);
+    --accent-couple-dark: var(--surface-sage-deep);
+    --accent-solo: var(--surface-clay);
+    --accent-quiz: var(--surface-clay);
+    --site-font: 'Playfair Display', Georgia, serif;
     --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    --site-navigation-height: 4rem;
-    --site-navigation-gutter: clamp(12px, 3vw, 30px);
+    --site-navigation-gutter: clamp(12px, 2vw, 24px);
+    --site-navigation-width: clamp(12rem, 15vw, 13rem);
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
 
-html { scroll-padding-top: var(--site-navigation-height); }
+*::-webkit-scrollbar { display: none; }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--site-font);
     background-color: var(--bg-color);
     color: var(--text-color);
     margin: 0;
@@ -35,8 +37,9 @@ body {
     overflow-x: clip;
 }
 
-h1, h2, h3 { 
-    font-family: 'Playfair Display', serif; 
+button, input, select, textarea { font-family: inherit; }
+
+h1, h2, h3 {
     font-weight: 400; 
     margin-bottom: 1rem;
 }

@@ -4,14 +4,14 @@
 .hero-split { 
     display: flex; 
     height: 100vh; 
-    width: 100vw;
+    width: 100%;
     overflow: hidden; 
 }
 
 .hero-split.triple {
     width: 100%;
-    height: calc(100vh - var(--site-navigation-height));
-    height: calc(100svh - var(--site-navigation-height));
+    height: 100vh;
+    height: 100svh;
     min-height: 24rem;
 }
 
@@ -32,15 +32,23 @@
 .split-side:hover { flex: 1.4; }
 
 .side-solo { background-color: var(--accent-solo); }
-.side-couple { background-color: var(--accent-couple); }
+.side-couple { background-color: var(--text-color); color: var(--surface-sage); }
 .side-diagnostic { background-color: var(--accent-couple-light); }
-.side-methode { background-color: var(--accent-couple); }
+.side-methode { background-color: var(--text-color); color: var(--surface-sage); }
 .side-rdv { background-color: var(--accent-couple-dark); }
+
+:is(.side-couple, .side-methode) .btn-minimal { color: inherit; }
+
+@media (max-width: 860px) {
+    .couple-choice {
+        background-color: var(--accent-couple-light);
+    }
+}
 
 @media (max-width: 640px) {
     .hero-split.triple {
         flex-direction: column;
         height: auto;
-        min-height: calc(100svh - var(--site-navigation-height));
+        min-height: 100svh;
     }
 }

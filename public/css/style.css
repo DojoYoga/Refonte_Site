@@ -27,13 +27,13 @@
     text-transform: uppercase;
     border: 1px solid rgba(44, 44, 44, 0.1);
     border-radius: 50px;
-    background-color: var(--surface-cream);
+    background-color: var(--surface-sage);
     transition: var(--transition-bounce);
 }
 
 .back-link:hover {
     background-color: var(--text-color);
-    color: var(--white);
+    color: var(--surface-sage);
     transform: scale(1.05);
 }
 
@@ -64,9 +64,9 @@
 .split-side:hover { flex: 1.4; }
 
 .side-solo { background-color: var(--accent-solo); }
-.side-couple { background-color: var(--accent-couple); }
+.side-couple { background-color: var(--text-color); color: var(--surface-sage); }
 .side-diagnostic { background-color: var(--accent-couple-light); }
-.side-methode { background-color: var(--accent-couple); }
+.side-methode { background-color: var(--text-color); color: var(--surface-sage); }
 .side-rdv { background-color: var(--accent-couple-dark); }
 
 .side-content {
@@ -192,7 +192,7 @@
 /* --- L'ONDE SVG --- */
 .mini-pulse-path {
     fill: none;
-    stroke: var(--text-color);
+    stroke: #2c2c2c;
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -231,7 +231,7 @@
 
 /* L'onde accélère et change de couleur */
 .split-side:hover .mini-pulse-path {
-    stroke: var(--accent-success);
+    stroke: #83c447;
     animation-duration: 1.2s;
 }
 
@@ -248,7 +248,7 @@
     max-width: 800px;
     margin: 2rem auto;
     padding: 3rem;
-    background: var(--surface-cream);
+    background: var(--surface-sage);
     border-radius: 30px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.04);
     min-height: 500px;
@@ -272,8 +272,8 @@
 }
 
 .quiz-btn {
-    background: var(--surface-cream);
-    border: 1px solid rgba(0,0,0,0.1);
+    background: var(--surface-sage);
+    border: 1px solid var(--text-color);
     padding: 20px 25px;
     border-radius: 15px;
     cursor: pointer;
@@ -330,7 +330,7 @@
 }
 
 .calendly-wrapper {
-    background: var(--surface-cream);
+    background: var(--surface-sage);
     border-radius: 30px;
     padding: 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.03);
@@ -579,20 +579,20 @@ body {
 .modern-theme {
     background-color: var(--bg-color);
     --primary: var(--text-color);
-    --accent: #6d6050;
+    --accent: var(--surface-night);
 }
 
 /* --- Hero & Bases --- */
 .hero-modern { min-height: 80vh; display: flex; align-items: center; padding: 100px 10%; }
 .hero-modern h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1; font-weight: 400; }
-.hero-modern .italic { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent); }
-.hero-intro { max-width: 500px; margin-top: 50px; padding-left: 30px; border-left: 1px solid var(--accent); font-size: 1.1rem; color: #555; }
+.hero-modern .italic { font-family: var(--site-font); font-style: italic; color: var(--accent); }
+.hero-intro { max-width: 500px; margin-top: 50px; padding-left: 30px; border-left: 1px solid var(--accent); font-size: 1.1rem; color: var(--primary); }
 
 /* --- Spectre --- */
-.spectre-section { background: var(--surface-gray); color: var(--primary); padding: 100px 10%; }
+.spectre-section { background: var(--surface-clay); color: var(--primary); padding: 100px 10%; }
 .spectre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 80px; }
 .spectre-item { position: relative; padding-top: 40px; }
-.num { font-family: 'Playfair Display', serif; font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
+.num { font-family: var(--site-font); font-size: 5rem; opacity: 0.1; position: absolute; top: -20px; left: 0; }
 .spectre-item h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent); }
 
 /* --- Details & Cartes --- */
@@ -601,19 +601,19 @@ body {
 .details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 100px; align-items: center; }
 .details-text h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; }
 .methods-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
-.methods-tags span { padding: 6px 16px; border: 1px solid #ddd; border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
-.info-card { background: var(--surface-cream); padding: 50px; border-radius: 40px; }
+.methods-tags span { padding: 6px 16px; border: 1px solid var(--surface-sage-deep); border-radius: 50px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-card { background: var(--surface-clay); padding: 50px; border-radius: 40px; }
 .info-card ul { list-style: none; padding: 0; margin-top: 20px; }
 .info-card li { margin-bottom: 15px; font-size: 0.95rem; }
 
 /* --- Couple Section --- */
-.couple-detail { padding: 80px 0; }
-.couple-box { background: var(--surface-cream-deep); color: var(--primary); padding: 80px; border-radius: 60px; position: relative; }
+.couple-detail { padding: 80px 0; background: var(--surface-clay); }
+.couple-box { background: var(--text-color); color: var(--surface-sage); padding: 80px; border-radius: 60px; position: relative; }
 .couple-box h2 { font-size: 3rem; margin-bottom: 40px; }
 .couple-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; opacity: 0.9; }
 
 /* --- Section Cheminement (Cadrage Image Corrigé) --- */
-.path-section { padding: 120px 0; background-color: var(--surface-cream); }
+.path-section { padding: 120px 0; background-color: var(--surface-sage); }
 .path-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 100px; align-items: center; }
 
 .path-image-container {
@@ -622,7 +622,7 @@ body {
     width: 100%;
     border-radius: 180px 40px 40px 40px; /* Forme organique */
     overflow: hidden; /* Empêche tout débordement de l'image */
-    background: var(--surface-gray);
+    background: var(--surface-sage);
 }
 
 .path-image-container img {
@@ -636,7 +636,7 @@ body {
 .commitments { display: grid; grid-template-columns: 1fr; gap: 30px; margin: 40px 0; }
 .commitments .item h4 { font-size: 0.9rem; text-transform: uppercase; margin-bottom: 8px; color: var(--primary); }
 .commitments .item p { font-size: 0.95rem; color: #666; line-height: 1.5; }
-.final-note { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: var(--primary); margin-top: 50px; }
+.final-note { font-family: var(--site-font); font-size: 1.3rem; font-style: italic; color: var(--primary); margin-top: 50px; }
 
 /* --- Footer & Pills --- */
 .footer-cta-modern { padding: 100px 0; text-align: center; }
@@ -656,7 +656,7 @@ body {
 /* --- Section Techniques Gallery --- */
 .techniques-gallery {
     padding: 120px 0;
-    background-color: var(--bg-color);
+    background-color: var(--surface-sage);
 }
 
 .section-header {
@@ -679,10 +679,10 @@ body {
 }
 
 .tech-card {
-    background: var(--surface-cream);
+    background: var(--surface-sage);
     padding: 40px;
     border-radius: 30px;
-    border: 1px solid #f0ede7;
+    border: 1px solid var(--surface-sage-deep);
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     display: flex;
     flex-direction: column;
@@ -697,7 +697,7 @@ body {
 }
 
 .tech-num {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--site-font);
     font-size: 1.2rem;
     color: var(--accent);
     display: block;

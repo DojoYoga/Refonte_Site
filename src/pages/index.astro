@@ -9,9 +9,7 @@ const styles = [
 <SiteLayout
   title="Emmanuel Poirot | Psychopraticien"
   styles={styles}
-  fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&display=swap"
   bodyClass="modern-theme"
-  afterLocalFonts
 >
     <header class="hero-modern">
         <div class="hero-inner">
@@ -26,13 +24,13 @@ const styles = [
     <section class="hero-split">
         <a href="html/therapie-individuelle.html" class="split-side side-solo">
             <h2>Thérapie INDIVIDUELLE</h2>
-            <p>Me retrouver </p>
-            <button class="btn-minimal">Entrer</button>
+            <p>Me retrouver</p>
+            <span class="btn-minimal">Entrer</span>
         </a>
         <a href="html/therapie-couple.html" class="split-side side-couple">
-            <span>Accompagnement du COUPLE</span>
-            <h2>Nous retrouver</h2>
-            <button class="btn-minimal">Explorer</button>
+            <h2>Thérapie de COUPLE</h2>
+            <p>Nous retrouver</p>
+            <span class="btn-minimal">Entrer</span>
         </a>
     </section>
 </SiteLayout>
@@ -43,7 +41,6 @@ const styles = [
         inset-block-start: clamp(-3rem, -3vw, -1.25rem);
         margin: 0 0 1.25rem;
         color: var(--primary);
-        font-family: 'Playfair Display', serif;
         font-size: clamp(2.4rem, 6vw, 4.5rem);
         font-weight: 400;
         line-height: 1.1;

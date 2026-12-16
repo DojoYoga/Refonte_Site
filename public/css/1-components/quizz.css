@@ -5,7 +5,7 @@
     max-width: 800px;
     margin: 2rem auto;
     padding: 3rem;
-    background: var(--surface-cream);
+    background: var(--surface-sage);
     border-radius: 30px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.04);
     min-height: 500px;
@@ -32,8 +32,8 @@
 }
 
 .quiz-btn {
-    background: var(--surface-cream);
-    border: 1px solid rgba(0,0,0,0.1);
+    background: var(--surface-sage);
+    border: 1px solid var(--text-color);
     padding: 20px 25px;
     border-radius: 15px;
     cursor: pointer;
@@ -53,7 +53,7 @@
 
 .quiz-btn.selected {
     background-color: var(--text-color);
-    color: var(--white);
+    color: var(--surface-sage);
     border-color: var(--text-color);
 }
 

@@ -119,9 +119,9 @@ function applyPulse(val) {
     pulseAnimation.playbackRate = targetSpeed;
 
     // 3. Gestion de la couleur et du MESSAGE
-    let color = "#83c447"; 
-    if (val > 4) color = "#ecca06"; 
-    if (val > 7) color = "#ff4757"; 
+    let color = "#83c447";
+    if (val > 4) color = "#ecca06";
+    if (val > 7) color = "#ff4757";
     
     pulseLine.style.stroke = color;
 

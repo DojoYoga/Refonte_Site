@@ -36,12 +36,12 @@ function grid() {
     const group = svgElement('g', { 'aria-hidden': 'true', 'pointer-events': 'none' });
     group.append(svgElement('circle', {
         cx: center, cy: center, r: horizonRadius,
-        fill: '#f5eee0', stroke: '#ac9b82', 'stroke-width': 1,
+        fill: 'var(--surface-sage)', stroke: 'var(--text-color)', 'stroke-width': 1,
     }));
 
     for (const radius of [horizonRadius / 3, 2 * horizonRadius / 3]) {
         group.append(svgElement('circle', {
-            cx: center, cy: center, r: radius, fill: 'none', stroke: '#dbceb8', 'stroke-width': 0.8,
+            cx: center, cy: center, r: radius, fill: 'none', stroke: 'var(--text-color)', 'stroke-opacity': 0.35, 'stroke-width': 0.8,
         }));
     }
 
@@ -51,11 +51,11 @@ function grid() {
         const caption = compassPoint(yaw, horizonRadius + 10);
         const text = svgElement('text', {
             x: caption.x, y: caption.y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
-            fill: '#746046', 'font-size': 8, 'font-weight': 600,
+            fill: 'var(--text-color)', 'font-size': 8, 'font-weight': 600,
         });
         text.textContent = label;
         group.append(svgElement('line', {
-            x1: center, y1: center, x2: rim.x, y2: rim.y, stroke: '#dbceb8', 'stroke-width': 0.8,
+            x1: center, y1: center, x2: rim.x, y2: rim.y, stroke: 'var(--text-color)', 'stroke-opacity': 0.35, 'stroke-width': 0.8,
         }), text);
     }
     return group;
@@ -74,15 +74,15 @@ function traceRoute({ route }) {
 
 export function createHemisphereMap(svg, { onTurn, onSelect }) {
     const sector = svgElement('path', {
-        class: 'hemisphere-map-sector', fill: '#aebf89', 'fill-opacity': 0.43,
-        stroke: '#738955', 'stroke-width': 0.9, 'stroke-opacity': 0.9, 'pointer-events': 'none',
+        class: 'hemisphere-map-sector', fill: 'var(--surface-clay)', 'fill-opacity': 0.75,
+        stroke: 'var(--text-color)', 'stroke-width': 0.9, 'stroke-opacity': 0.9, 'pointer-events': 'none',
     });
     const branches = svgElement('path', {
-        fill: 'none', stroke: '#977650', 'stroke-width': 1.35, 'stroke-linecap': 'round',
+        fill: 'none', stroke: 'var(--text-color)', 'stroke-width': 1.35, 'stroke-linecap': 'round',
         'stroke-linejoin': 'round', 'pointer-events': 'none',
     });
     const viewPoint = svgElement('circle', {
-        class: 'hemisphere-map-viewpoint', r: 4.4, fill: '#6f8b50', stroke: '#fff9ee',
+        class: 'hemisphere-map-viewpoint', r: 4.4, fill: 'var(--surface-clay)', stroke: 'var(--text-color)',
         'stroke-width': 1.2, 'pointer-events': 'none',
     });
     const markers = svgElement('g', { class: 'hemisphere-map-nodes' });
@@ -106,7 +106,7 @@ export function createHemisphereMap(svg, { onTurn, onSelect }) {
         });
         const caption = svgElement('title');
         caption.textContent = node.data.title;
-        const dot = svgElement('circle', { cx: x, cy: y, stroke: '#fff9ee' });
+        const dot = svgElement('circle', { cx: x, cy: y, stroke: 'var(--surface-sage)' });
         marker.append(caption, svgElement('circle', { cx: x, cy: y, r: 8, fill: 'transparent' }), dot);
         marker.addEventListener('click', (event) => {
             event.stopPropagation();
@@ -127,7 +127,7 @@ export function createHemisphereMap(svg, { onTurn, onSelect }) {
             const active = node === selected;
             marker.setAttribute('aria-pressed', String(active));
             dot.setAttribute('r', active ? 5 : 3.2);
-            dot.setAttribute('fill', active ? '#496137' : '#77543a');
+            dot.setAttribute('fill', active ? 'var(--surface-night)' : 'var(--text-color)');
             dot.setAttribute('stroke-width', active ? 1.7 : 0.9);
         }
     }

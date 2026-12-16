@@ -5,21 +5,13 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <SiteLayout
     viewport="width=device-width, initial-scale=1.0"
     title="Thérapie de Couple - Emmanuel Poirot"
-    fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;600&display=swap"
-    afterLocalFonts
     styles={[
         "../css/1-components/quizz.css",
         "../css/2-pages/booking.css",
     ]}
-    bodyStyle="background-color: var(--accent-couple-light); margin: 0;"
+    bodyStyle="background-color: var(--surface-sage-deep); margin: 0;"
 >
-    <nav class="page-links" aria-label="Autour du quiz">
-        <a href="therapie-couple.html" class="back-link">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Thérapie de couple</span>
-        </a>
-        <a href="methode.html" class="back-link">Découvrir la méthode</a>
-    </nav>
+    <a slot="navigation" href="methode.html" class="back-link">Voir la méthode</a>
 
     <main style="text-align: center; padding: 20px;">
         
@@ -49,22 +41,22 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
             </div>
 
             <div id="result-step" style="display: none;">
-                <h3 id="result-title" style="color: #0a8838; margin-bottom: 15px;"></h3>
+                <h3 id="result-title" style="color: var(--text-color); margin-bottom: 15px;"></h3>
                 <p id="result-text" style="margin-bottom: 25px; font-size: 1.1rem; line-height: 1.5;"></p>
                 
-                <div style="background: var(--surface-gray); padding: 25px; border-radius: 20px; text-align: left; border-left: 4px solid #83c447;">
+                <div style="background: var(--surface-sage); padding: 25px; border-radius: 20px; text-align: left; border-left: 4px solid var(--text-color);">
                     <small style="font-weight: 700; letter-spacing: 1px;">L'APPORT DE LA THÉRAPIE :</small>
-                    <p id="cnv-insight" style="font-size: 0.95rem; margin-top: 10px; color: #444;"></p>
+                    <p id="cnv-insight" style="font-size: 0.95rem; margin-top: 10px;"></p>
                 </div>
 
                 <button class="btn-minimal" onclick="resetQuiz()" style="margin-top: 30px;">Recommencer le test</button>
 
                 <div id="calendly-result" style="display: none; margin-top: 40px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 40px; width: 100%;">
-                    <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 25px;">Réserver un créneau</h3>
+                    <h3 style="margin-bottom: 25px;">Réserver un créneau</h3>
                     
                     <div class="calendly-wrapper">
                         <div class="calendly-inline-widget" 
-                            data-url="https://calendly.com/psychopraticiengrenoble/rendez-vous-en-therapie?hide_gdpr_banner=1&primary_color=2c2c2c&text_color=2c2c2c" 
+                            data-url="https://calendly.com/psychopraticiengrenoble/rendez-vous-en-therapie?hide_gdpr_banner=1&primary_color=213a33&text_color=121725"
                             style="min-width:320px; width:100%; height:700px;">
                         </div>
                     </div>

@@ -4,17 +4,20 @@
 
 /* 1. ÉTAT CACHÉ (Par défaut) */
 .method-card {
-    background: var(--surface-cream);
+    background: var(--surface-sage);
     opacity: 0;
     transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, opacity, filter;
+}
+
+.method-card:nth-child(even) {
+    background: var(--surface-clay);
 }
 
 /* 2. VARIATIONS DES DÉPARTS */
 .method-card[data-anim="slide-left"] { transform: translateX(-200px) rotate(-8deg); }
 .method-card[data-anim="expand"] { transform: scale(0.4); filter: blur(15px); }
 .method-card[data-anim="depth"] {
-    background: var(--surface-gray);
     transform: translateZ(-800px) scale(0.5);
     filter: brightness(0);
 }
@@ -26,7 +29,8 @@
     letter-spacing: 30px; 
 }
 .method-card[data-anim="focus"] {
-    background: var(--surface-gray-deep);
+    background: var(--surface-night);
+    color: var(--surface-sage);
     transform: scale(1.1);
     filter: blur(25px) saturate(0);
 }

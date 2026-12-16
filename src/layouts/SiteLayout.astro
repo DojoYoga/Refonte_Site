@@ -2,21 +2,17 @@
 interface Props {
   title: string;
   styles?: string[];
-  fonts?: string;
   viewport?: string;
   bodyClass?: string;
   bodyStyle?: string;
-  afterLocalFonts?: boolean;
 }
 
 const {
   title,
   styles = [],
-  fonts,
   viewport = "width=device-width, initial-scale=1.0",
   bodyClass,
   bodyStyle,
-  afterLocalFonts = false,
 } = Astro.props;
 
 const basePath = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -30,17 +26,19 @@ const pathname = Astro.url.pathname;
     <meta charset="UTF-8">
     <meta name="viewport" content={viewport}>
     <title>{title}</title>
-    {fonts && !afterLocalFonts && <link rel="stylesheet" href={fonts}>}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
     <link rel="stylesheet" href={`${basePath}css/0-base/common.css`}>
     <link rel="stylesheet" href={`${basePath}css/0-base/style.css`}>
     {styles.map((href) => <link rel="stylesheet" href={href}>)}
-    {fonts && afterLocalFonts && <link rel="stylesheet" href={fonts}>}
   </head>
-  <body class={bodyClass} style={bodyStyle}>
+  <body class:list={["site-shell", bodyClass]} style={bodyStyle}>
     <nav class="site-navigation" aria-label="Navigation principale">
       <a href={home} class="back-link" aria-current={pathname === basePath || pathname === home ? "page" : undefined}>Accueil</a>
       <a href={booking} class="site-booking-link" aria-current={pathname === booking ? "page" : undefined}>Prendre RDV</a>
+      <slot name="navigation" />
     </nav>
-    <slot />
+    <div class="site-content">
+      <slot />
+    </div>
   </body>
 </html>

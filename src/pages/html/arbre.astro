@@ -1,40 +1,29 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import photoCredits from "../../data/ciel-nocturne-credits.json";
 ---
 
 <SiteLayout
     title="Exploration Intérieure | Arbre Interactif"
-    fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap"
     viewport="width=device-width, initial-scale=1.0"
     styles={["../css/2-pages/tree.css"]}
+    bodyClass="tree-page"
 >
-    <div class="tree-back">
-        <a href="methode.html" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Retour</span>
-        </a>
-    </div>
+    <Fragment slot="navigation">
+        <a href="methode.html" class="back-link">La méthode</a>
+        <a href="arbre-panoramique.html" class="back-link">Vue panoramique</a>
+    </Fragment>
 
     <main class="tree-container" id="main-layout">
         <section id="tree-canvas" aria-label="Arbre interactif">
             <div class="tree-landscapes" aria-hidden="true">
-                <img data-landscape="racines" class="is-visible" src="../img/ciel-nocturne/racines.webp" width="3072" height="2048" alt="" fetchpriority="high">
+                <img data-landscape="racines" class="is-visible" src="../img/arbre/racines.webp" width="1536" height="1024" alt="" fetchpriority="high">
             </div>
             <div id="ui-controls">
-                <a class="tree-view-link" href="arbre-panoramique.html">Vue panoramique</a>
                 <button id="toggle-mode" type="button" aria-pressed="false">Mode Focus : OFF</button>
             </div>
             <div id="nodes-container">
                 <svg id="tree-svg" aria-hidden="true"></svg>
             </div>
-            <p class="tree-photo-credit">
-                <a id="tree-photo-credit" href={photoCredits.racines.url} data-credits={JSON.stringify(photoCredits)} target="_blank" rel="noopener noreferrer">{photoCredits.racines.credit}</a>
-                <span aria-hidden="true">·</span>
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-                <span aria-hidden="true">·</span>
-                <span>Recadrage et redimensionnement WebP</span>
-            </p>
             <div class="tree-minimap">
                 <p id="tree-minimap-title">Mini-carte</p>
                 <p id="tree-minimap-help" class="tree-minimap-help">Déplacez la vue avec les flèches. Appuyez sur Entrée pour revenir au nœud sélectionné.</p>
@@ -47,10 +36,10 @@ import photoCredits from "../../data/ciel-nocturne-credits.json";
         </section>
 
         <aside class="info-panel">
-            <div id="breadcrumb" style="font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 20px;">Racines</div>
-            <h2 id="info-title" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px;">Bienvenue</h2>
+            <div id="breadcrumb" style="font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-color); margin-bottom: 20px;">Racines</div>
+            <h2 id="info-title" style="font-size: 2.5rem; margin-bottom: 20px;">Bienvenue</h2>
             <div class="info-panel-rule"></div>
-            <p id="info-text" style="line-height: 1.8; color: #444; font-size: 1.1rem;">Cliquez sur une branche pour explorer vos mécanismes intérieurs.</p>
+            <p id="info-text" style="line-height: 1.8; font-size: 1.1rem;">Cliquez sur une branche pour explorer vos mécanismes intérieurs.</p>
         </aside>
     </main>
 

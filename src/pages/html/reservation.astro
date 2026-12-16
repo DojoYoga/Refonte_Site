@@ -4,20 +4,16 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 
 <SiteLayout
     title="Prendre Rendez-vous | Psychopraticien"
-    fonts="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
     viewport="width=device-width, initial-scale=1.0"
     styles={[
         "../css/2-pages/booking.css",
     ]}
     bodyStyle="background-color: var(--accent-couple-dark);"
 >
-    <nav class="page-links" aria-label="Autour de la réservation">
-        <a href="methode.html" class="back-link">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Retour à la méthode</span>
-        </a>
+    <Fragment slot="navigation">
+        <a href="methode.html" class="back-link">La méthode</a>
         <a href="contact.html" class="back-link">Une question ?</a>
-    </nav>
+    </Fragment>
 
     <main>
         <section class="booking-section reservation-section">
@@ -29,7 +25,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
             
             <div class="calendly-wrapper">
                 <div class="calendly-inline-widget" 
-                    data-url="https://calendly.com/psychopraticiengrenoble/rendez-vous-en-therapie?hide_gdpr_banner=1&primary_color=2c2c2c&text_color=2c2c2c">
+                    data-url="https://calendly.com/psychopraticiengrenoble/rendez-vous-en-therapie?hide_gdpr_banner=1&primary_color=213a33&text_color=121725">
                 </div>
             </div>
 

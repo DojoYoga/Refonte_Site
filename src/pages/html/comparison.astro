@@ -4,7 +4,6 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 
 <SiteLayout
     title="Alternative Thérapeutique | Emmanuel Poirot Grenoble"
-    fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;500;700&display=swap"
     viewport="width=device-width, initial-scale=1.0"
     styles={[
         "../css/2-pages/info-pers.css",
@@ -12,12 +11,10 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     ]}
     bodyClass="modern-theme"
 >
-    <nav class="page-links" aria-label="Autour de la comparaison">
-        <a href="methode.html" class="back-link">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Retour à la méthode</span>
-        </a>
-    </nav>
+    <Fragment slot="navigation">
+        <a href="methode.html" class="back-link">La méthode</a>
+        <a href="arbre.html" class="back-link">Explorer l’arbre</a>
+    </Fragment>
 
     <header class="hero-modern">
         <div class="hero-inner">
@@ -164,16 +161,4 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
         </div>
     </section>
 
-    <footer class="footer-cta-modern">
-        <div class="cta-container">
-            <a href="arbre.html" class="pill-btn primary">
-                <span class="pill-icon">←</span>
-                <span class="pill-text">Explorer l'Arbre</span>
-            </a>
-            <a href="methode.html" class="pill-btn secondary">
-                <span class="pill-text">Ma Méthode</span>
-                <span class="pill-icon">→</span>
-            </a>
-        </div>
-    </footer>
 </SiteLayout>

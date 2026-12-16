@@ -1,10 +1,10 @@
 .panorama-page {
     --panorama-ink: var(--text-color);
-    --panorama-paper: var(--surface-cream);
-    --panorama-active: #343840;
-    --panorama-edge: rgba(72, 72, 70, 0.28);
+    --panorama-paper: var(--surface-sage);
+    --panorama-active: var(--text-color);
+    --panorama-edge: rgba(39, 91, 79, 0.42);
     --panorama-gutter: clamp(18px, 2.6vw, 42px);
-    background: var(--panorama-paper);
+    background: var(--surface-night);
     color: var(--panorama-ink);
 }
 
@@ -15,11 +15,10 @@
 #panorama-stage {
     position: relative;
     isolation: isolate;
-    height: calc(100vh - var(--site-navigation-height));
-    height: calc(100svh - var(--site-navigation-height));
-    min-height: min(34rem, calc(100svh - var(--site-navigation-height)));
+    height: 100vh;
+    height: 100svh;
     overflow: hidden;
-    background: #121725 url('../../img/ciel-nocturne/panorama-apercu.webp') center / cover no-repeat;
+    background: var(--surface-night) url('../../img/ciel-nocturne/panorama-apercu.webp') center / cover no-repeat;
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -74,29 +73,19 @@
 }
 
 .panorama-branch {
-    stroke: #797780;
+    stroke: var(--text-color);
     stroke-width: 3.2;
 }
 
 .panorama-branch-halo {
-    stroke: rgba(252, 248, 239, 0.88);
+    stroke: var(--surface-sage);
     stroke-width: 5.7;
 }
 
 :is(.is-root, .is-active) > .panorama-branch,
 .panorama-branch:is(.is-root, .is-active) {
-    stroke: #58565f;
+    stroke: var(--surface-night);
     stroke-width: 4.2;
-}
-
-.panorama-nav {
-    position: absolute;
-    z-index: 5;
-    inset: var(--panorama-gutter) var(--panorama-gutter) auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    pointer-events: none;
 }
 
 .panorama-control,
@@ -113,26 +102,28 @@
     background: var(--panorama-paper);
     color: var(--panorama-ink);
     cursor: pointer;
-    font: 600 0.8rem/1.35 'Inter', sans-serif;
+    font: 600 0.8rem/1.35 var(--site-font);
     text-decoration: none;
     transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 
 .panorama-control {
+    position: absolute;
+    z-index: 5;
+    inset: var(--panorama-gutter) var(--panorama-gutter) auto auto;
     box-shadow: 0 2px 12px rgba(37, 31, 23, 0.18);
-    pointer-events: auto;
 }
 
 .panorama-control:hover,
 .panorama-child:hover {
-    background: var(--surface-gray-deep);
+    background: var(--surface-sage-deep);
 }
 
 .panorama-heading {
     position: absolute;
     z-index: 4;
     inset: clamp(24px, 4vw, 60px) 25% auto;
-    color: #fffaf0;
+    color: var(--surface-sage);
     text-align: center;
     text-shadow: 0 2px 15px rgba(20, 25, 18, 0.72), 0 1px 3px rgba(20, 25, 18, 0.72);
     pointer-events: none;
@@ -182,7 +173,7 @@
     max-width: 16rem;
     min-height: 38px;
     padding: 8px 14px;
-    border-color: #aaa59d;
+    border-color: var(--text-color);
     background: var(--panorama-paper);
     box-shadow: 0 4px 12px rgba(50, 37, 24, 0.23);
     text-align: center;
@@ -195,7 +186,7 @@
 }
 
 .panorama-node:hover {
-    background: var(--surface-gray);
+    background: var(--surface-clay);
     box-shadow: 0 0 0 3px rgba(255, 246, 220, 0.43), 0 4px 14px rgba(50, 37, 24, 0.25);
 }
 
@@ -204,7 +195,7 @@
     z-index: 1;
     border-color: var(--panorama-paper);
     background: var(--panorama-active);
-    color: #fffaf0;
+    color: var(--panorama-paper);
     box-shadow: 0 0 0 3px rgba(251, 239, 209, 0.48), 0 4px 15px rgba(35, 40, 25, 0.28);
 }
 
@@ -213,13 +204,13 @@
 .panorama-child:focus-visible,
 .panorama-breadcrumb button:focus-visible,
 #hemisphere-map:focus-visible {
-    outline: 2px solid #3c573a;
+    outline: 2px solid var(--text-color);
     outline-offset: 3px;
 }
 
 .panorama-node:focus-visible {
     z-index: 2;
-    outline-color: #fff9e8;
+    outline-color: var(--surface-clay);
 }
 
 .panorama-details,
@@ -248,7 +239,7 @@
     align-items: center;
     gap: 3px 7px;
     margin-bottom: 6px;
-    color: #6a5949;
+    color: var(--text-color);
     font-size: 0.72rem;
 }
 
@@ -294,8 +285,8 @@
 .panorama-child {
     min-height: 34px;
     padding: 6px 11px;
-    border-color: #b5a58b;
-    background: var(--surface-gray);
+    border-color: var(--text-color);
+    background: var(--surface-sage);
     font-size: 0.74rem;
 }
 
@@ -310,7 +301,7 @@
 
 #hemisphere-title {
     margin: 0 0 4px 3px;
-    color: #534436;
+    color: var(--panorama-ink);
     font-size: 0.73rem;
     font-weight: 600;
 }
@@ -330,7 +321,7 @@
 }
 
 #hemisphere-map [role='button']:focus-visible circle:last-child {
-    stroke: #385630;
+    stroke: var(--text-color);
     stroke-width: 2.6px;
 }
 
@@ -343,16 +334,15 @@
     white-space: nowrap;
 }
 
-@media (max-width: 720px), (max-height: 580px) {
+@media (max-width: 960px), (max-height: 580px) {
     .panorama-page {
         --panorama-gutter: 14px;
     }
 
     #panorama-stage {
         height: 66vh;
-        height: min(66svh, calc(100svh - var(--site-navigation-height)));
-        min-height: 22rem;
-        min-height: min(22rem, 76svh, calc(100svh - var(--site-navigation-height)));
+        height: 66svh;
+        min-height: min(22rem, 76svh);
     }
 
     .panorama-heading {

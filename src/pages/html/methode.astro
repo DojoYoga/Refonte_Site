@@ -5,21 +5,16 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <SiteLayout
     viewport="width=device-width, initial-scale=1.0"
     title="Ma Méthode | Psychopraticien"
-    fonts="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
     styles={[
         "../css/1-components/cards.css",
     ]}
     bodyStyle="background-color: var(--accent-couple); margin: 0;"
 >
-    <nav class="page-links" aria-label="Autour de la méthode">
-        <a href="therapie-couple.html" class="back-link">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Thérapie de couple</span>
-        </a>
+    <Fragment slot="navigation">
         <a href="quiz-couple.html" class="back-link">Faire le quiz</a>
-        <a href="arbre.html" class="back-link">Explorer mes schémas</a>
-        <a href="comparison.html" class="back-link">Psychologue ou Thérapeute ?</a>
-    </nav>
+        <a href="arbre.html" class="back-link">Mes schémas</a>
+        <a href="comparison.html" class="back-link" title="Psychologue ou thérapeute ?">Psy ou thérapeute&nbsp;?</a>
+    </Fragment>
 
     <main style="padding: 48px 20px 60px;">
         <section style="max-width: 900px; margin: 0 auto;">
@@ -33,43 +28,43 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     
                 <div class="method-card" data-anim="slide-left" style="width: 70%; padding: 60px; border-radius: 80px 80px 80px 10px; align-self: flex-start; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                     <span class="step-number">01</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">L'Écoute Active</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">L'Écoute Active</h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Une approche centrée sur la personne où chaque mot trouve sa place sans jugement. Nous identifions ensemble les blocages profonds.</p>
                 </div>
 
                 <div class="method-card" data-anim="expand" style="width: 70%; padding: 60px; border-radius: 80px 80px 10px 80px; align-self: flex-end; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                     <span class="step-number">02</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">Communication Non-Violente</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Communication Non-Violente</h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Apprendre à exprimer ses besoins plutôt que ses reproches. Un outil puissant pour transformer les conflits en opportunités de connexion.</p>
                 </div>
 
                 <div class="method-card" data-anim="depth" style="width: 75%; padding: 60px; border-radius: 50px; align-self: center; position: relative; text-align: center;">
                     <span class="step-number">03</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">Un Espace de Sécurité</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Un Espace de Sécurité</h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Le cabinet est un sanctuaire neutre. Ici, le temps ralentit pour permettre une introspection sincère et protégée.</p>
                 </div>
 
                 <div class="method-card" data-anim="slide-right" style="width: 70%; padding: 60px; border-radius: 80px 10px 80px 80px; align-self: flex-start; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                     <span class="step-number">04</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">Analyse des Schémas</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Analyse des Schémas</h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Comprendre pourquoi certaines situations se répètent. Nous déconstruisons les mécanismes automatiques qui ne vous servent plus.</p>
                 </div>
 
                 <div class="method-card" data-anim="reveal" style="width: 70%; padding: 60px; border-radius: 10px 80px 80px 80px; align-self: flex-end; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                     <span class="step-number">05</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">Intelligence Émotionnelle</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Intelligence Émotionnelle</h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.8;">Accueillir ses émotions sans se laisser submerger. Développer des outils pour réguler le stress et l'anxiété au quotidien.</p>
                 </div>
 
                 <div class="method-card" data-anim="aggregate" style="width: 70%; padding: 60px; border-radius: 80px 80px 10px 80px; align-self: flex-end; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                     <span class="step-number">06</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">Communication Non-Violente</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Communication Non-Violente</h3>
                     <p>Apprendre à exprimer ses besoins plutôt que ses reproches...</p>
                 </div>
 
                 <div class="method-card" data-anim="focus" style="width: 85%; padding: 60px; border-radius: 40px; align-self: center; position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
                     <span class="step-number">07</span>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px;">Solutions Concrètes</h3>
+                    <h3 style="font-size: 2.2rem; margin-bottom: 20px;">Solutions Concrètes</h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9;">Au-delà de l'analyse, nous mettons en place des exercices pratiques à appliquer au quotidien pour des changements durables.</p>
                 </div>
 

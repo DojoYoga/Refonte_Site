@@ -32,8 +32,8 @@
 .back-link:hover,
 .back-link[aria-current="page"] {
     background-color: var(--surface-raised);
-    border-color: var(--accent-ice);
-    color: var(--accent-ice);
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .back-link:hover {
@@ -73,7 +73,7 @@
     text-transform: none;
     text-align: center;
     text-wrap: balance;
-    box-shadow: 0 3px 14px #02061b40;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 25%);
     pointer-events: auto;
 }
 
@@ -88,12 +88,12 @@
 }
 
 .site-navigation .site-booking-link:hover {
-    background: var(--accent-ice);
-    box-shadow: 0 0 22px #91e5f740;
+    background: var(--text-color);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .site-navigation a:focus-visible {
-    outline: 2px solid var(--accent-ice);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     box-shadow: 0 0 0 7px var(--surface-night);
 }
@@ -105,10 +105,6 @@
 }
 
 @media (min-width: 861px) {
-    .site-shell {
-        min-height: 100vh;
-    }
-
     .site-navigation {
         position: fixed;
         inset: 0 0 auto;
@@ -161,7 +157,7 @@
     font-weight: 600;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--accent-ice);
+    color: var(--accent);
     cursor: pointer;
     text-decoration: none;
     z-index: 1;

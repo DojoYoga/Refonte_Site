@@ -22,7 +22,7 @@
     font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--accent-ice);
+    color: var(--accent);
 }
 
 .calendly-wrapper {
@@ -30,7 +30,7 @@
     border: 1px solid var(--edge);
     border-radius: 30px;
     padding: 20px;
-    box-shadow: 0 20px 60px #01041666;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 40%);
     overflow: hidden;
     width: 100%;
     /* Assure la visibilité du widget Calendly */
@@ -41,6 +41,11 @@
 .calendly-inline-widget {
     min-width: 0;
     height: 100%;
+}
+
+/* Laisser apparaître le fond du conteneur autour du calendrier intégré. */
+.calendly-inline-widget iframe {
+    color-scheme: light;
 }
 
 .reservation-section {

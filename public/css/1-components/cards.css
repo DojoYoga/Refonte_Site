@@ -8,14 +8,14 @@
     padding: clamp(24px, 5vw, 60px);
     background: var(--surface);
     border: 1px solid var(--edge);
-    box-shadow: 0 12px 40px #0104164d;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 30%);
     opacity: 0;
     transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, opacity, filter;
 }
 
 .method-card:nth-child(even) {
-    background: var(--surface-violet);
+    background: var(--surface-alt);
 }
 
 .method-card h3 {
@@ -30,7 +30,7 @@
     color: var(--text-muted);
 }
 
-.step-number { color: var(--accent-ice); }
+.step-number { color: var(--accent-secondary); }
 .method-card:nth-child(even) .step-number { color: var(--accent); }
 
 /* 2. VARIATIONS DES DÉPARTS */
@@ -50,7 +50,7 @@
 }
 .method-card[data-anim="focus"] {
     width: 85%;
-    background: linear-gradient(140deg, var(--surface-violet), var(--surface-night));
+    background: linear-gradient(140deg, var(--surface-alt), var(--surface-night));
     border-color: var(--accent);
     transform: scale(1.1);
     filter: blur(25px) saturate(0);

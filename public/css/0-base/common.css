@@ -3,16 +3,18 @@
    ========================================================================== */
 :root {
     color-scheme: dark;
-    --bg-color: #060a19;
-    --surface-night: #0b1127;
-    --surface: #111b38;
-    --surface-raised: #1c2a50;
-    --surface-violet: #211c43;
-    --text-color: #f5f6ff;
-    --text-muted: #c1cae6;
-    --accent: #b7adff;
-    --accent-ice: #91e5f7;
-    --edge: rgba(171, 193, 255, 0.3);
+    --bg-color: #000;
+    --anthracite: #303134;
+    --page-gradient: linear-gradient(130deg, var(--bg-color), var(--anthracite));
+    --surface-night: #101011;
+    --surface: #1b1b1d;
+    --surface-raised: #353537;
+    --surface-alt: #262523;
+    --text-color: #faf8f3;
+    --text-muted: #c9c7c3;
+    --accent: #e6c58e;
+    --accent-secondary: #e4e6e9;
+    --edge: color-mix(in srgb, var(--accent-secondary) 40%, transparent);
     --stars: url("../../img/etoiles.svg");
     --site-font: 'Playfair Display', Georgia, serif;
     --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -30,15 +32,13 @@
 
 *::-webkit-scrollbar { display: none; }
 
+html { overflow-x: clip; }
+
 body {
     font-family: var(--site-font);
-    background-color: var(--bg-color);
-    background-image:
-        var(--stars),
-        radial-gradient(ellipse at 86% 0, #241f4b 0, transparent 55%),
-        radial-gradient(ellipse at 0 75%, #0c2640 0, transparent 48%);
-    background-repeat: repeat, no-repeat, no-repeat;
-    background-size: auto, 100% 100vh, 100% 110vh;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--bg-color) var(--page-gradient) fixed;
     color: var(--text-color);
     margin: 0;
     line-height: 1.6;
@@ -46,12 +46,23 @@ body {
     overflow-x: clip;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--stars);
+    filter: grayscale(1);
+    opacity: 0.4;
+}
+
 button, input, select, textarea { font-family: inherit; }
 
 ::selection { background: var(--accent); color: var(--bg-color); }
 
 :focus-visible {
-    outline: 2px solid var(--accent-ice);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
 

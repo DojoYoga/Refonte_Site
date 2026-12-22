@@ -59,7 +59,9 @@
 .tree-landscapes::before {
     content: "";
     z-index: 2;
-    background: radial-gradient(ellipse at 68% 32%, #526aa9, #303968 45%, #151d42 78%, var(--surface-night));
+    background: radial-gradient(ellipse at 68% 32%,
+        color-mix(in srgb, var(--text-muted) 50%, var(--surface-night)),
+        var(--surface-raised) 45%, var(--surface) 78%, var(--surface-night));
     mix-blend-mode: multiply;
 }
 
@@ -67,7 +69,8 @@
     content: "";
     z-index: 3;
     background: var(--stars);
-    opacity: 0.6;
+    filter: grayscale(1);
+    opacity: 0.4;
 }
 
 #ui-controls {
@@ -100,13 +103,13 @@
 }
 
 #toggle-mode[aria-pressed="true"] {
-    background: var(--surface-violet);
-    color: var(--accent-ice);
+    background: var(--surface-alt);
+    color: var(--accent);
     border-color: currentColor;
 }
 
 #toggle-mode:focus-visible {
-    outline: 2px solid var(--accent-ice);
+    outline: 2px solid var(--accent-secondary);
     outline-offset: 3px;
 }
 
@@ -132,9 +135,9 @@
     background: var(--surface-night);
     padding: 16px 28px;
     border-radius: 50px;
-    box-shadow: 0 4px 16px rgba(3, 5, 18, 0.4);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 40%);
     cursor: pointer;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--accent-secondary);
     color: var(--text-color);
     font: inherit;
     transform: translate(-50%, -50%);
@@ -147,8 +150,8 @@
 
 .node:hover {
     background: var(--surface-raised);
-    border-color: var(--accent-ice);
-    box-shadow: 0 0 20px rgba(145, 229, 247, 0.3);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 30%, transparent);
     z-index: 100;
     transform: translate(-50%, -50%) scale(1.04);
 }
@@ -161,14 +164,15 @@
 
 .node[aria-current="true"] {
     border-color: var(--text-color);
-    background: var(--accent-ice);
+    background: var(--accent);
     color: var(--bg-color);
-    box-shadow: 0 0 0 4px rgba(145, 229, 247, 0.17), 0 0 28px rgba(145, 229, 247, 0.38);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 17%, transparent),
+        0 0 28px color-mix(in srgb, var(--accent) 38%, transparent);
 }
 
 /* --- PANNEAU D'INFORMATION (SIDEBAR) --- */
 .info-panel {
-    background: linear-gradient(160deg, var(--surface), var(--surface-night) 50%, var(--bg-color));
+    background: var(--page-gradient);
     padding: calc(var(--site-control-top) + 12px) 60px 60px;
     overflow-y: auto;
     border-left: 1px solid var(--edge);
@@ -181,7 +185,7 @@
     width: 40px;
     height: 1px;
     margin-bottom: 30px;
-    background: var(--accent-ice);
+    background: var(--accent);
 }
 
 #info-text {
@@ -208,8 +212,8 @@
     text-align: center;
     background: var(--surface-night);
     color: var(--text-color);
-    border-color: var(--accent-ice);
-    box-shadow: 0 12px 38px rgba(3, 5, 18, 0.64);
+    border-color: var(--accent);
+    box-shadow: 0 12px 38px rgb(0 0 0 / 64%);
     z-index: 200;
     transform: translate(-50%, -50%);
 }
@@ -287,7 +291,7 @@
     border: 1px solid var(--edge);
     border-radius: 12px;
     background: var(--surface);
-    box-shadow: 0 4px 16px rgba(3, 5, 18, 0.34);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 34%);
     color: var(--text-muted);
     cursor: default;
 }
@@ -325,16 +329,16 @@
 }
 
 .tree-minimap-viewport {
-    fill: var(--accent-ice);
+    fill: var(--accent);
     fill-opacity: 0.16;
-    stroke: var(--accent-ice);
+    stroke: var(--accent);
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
 }
 
 .tree-minimap-branches {
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--accent-secondary);
     stroke-width: 1.7;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
@@ -345,7 +349,7 @@
 }
 
 .tree-minimap-node.is-active {
-    fill: var(--accent-ice);
+    fill: var(--accent);
     stroke: var(--surface-night);
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;

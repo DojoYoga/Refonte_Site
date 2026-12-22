@@ -7,11 +7,11 @@
     padding: 3rem;
     background: var(--surface-night);
     border: 1px solid var(--edge);
-    --pulse-calm: var(--accent-ice);
-    --pulse-elevated: #ffd691;
-    --pulse-high: #ff93ad;
+    --pulse-calm: var(--accent-secondary);
+    --pulse-elevated: var(--accent);
+    --pulse-high: #f39989;
     border-radius: 30px;
-    box-shadow: 0 20px 60px #01041666;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 40%);
     min-height: 500px;
     display: flex;
     flex-direction: column;
@@ -51,7 +51,7 @@
 
 .quiz-btn:hover, .quiz-btn:focus-visible {
     border-color: var(--accent);
-    background-color: var(--surface-violet);
+    background-color: var(--surface-alt);
     transform: translateX(10px);
 }
 

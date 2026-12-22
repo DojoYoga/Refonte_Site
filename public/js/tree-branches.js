@@ -58,7 +58,7 @@ function drawStem(group, samples, fill) {
 
 function defineLeaf(defs, id) {
     const leafPaint = svg('linearGradient', { id: `${id}-leaf-color`, x1: 0, y1: 0, x2: 1, y2: 1 });
-    leafPaint.append(svg('stop', { 'stop-color': 'var(--accent)' }), svg('stop', { offset: 1, 'stop-color': 'var(--accent-ice)' }));
+    leafPaint.append(svg('stop', { 'stop-color': 'var(--accent)' }), svg('stop', { offset: 1, 'stop-color': 'var(--accent-secondary)' }));
     defs.append(leafPaint);
 
     const leaf = svg('g', { id: `${id}-leaf` });
@@ -78,7 +78,7 @@ function drawTwig(point, direction, size, id) {
     const stem = 'M 0 0 C 10 -2 14 -12 23 -18';
     twig.append(
         svg('path', { d: stem, fill: 'none', stroke: 'var(--surface-night)', 'stroke-width': 2.5, 'stroke-opacity': 0.65, 'stroke-linecap': 'round' }),
-        svg('path', { d: stem, fill: 'none', stroke: 'var(--accent-ice)', 'stroke-width': 1.35, 'stroke-linecap': 'round' }),
+        svg('path', { d: stem, fill: 'none', stroke: 'var(--accent-secondary)', 'stroke-width': 1.35, 'stroke-linecap': 'round' }),
         svg('use', { href: `#${id}-leaf`, transform: 'translate(12 -8) rotate(22) scale(0.9)' }),
         svg('use', { href: `#${id}-leaf`, transform: 'translate(23 -18) rotate(-55) scale(0.78)' }),
     );
@@ -133,7 +133,7 @@ export function createTreeBranch({ fromX, fromY, toX, toY, depth, index, turn })
         id: `${id}-bark`, gradientUnits: 'userSpaceOnUse', x1: fromX, y1: fromY, x2: toX, y2: toY,
     });
 
-    for (const [offset, color] of [[0, 'var(--accent-ice)'], [1, 'var(--accent)']]) {
+    for (const [offset, color] of [[0, 'var(--accent-secondary)'], [1, 'var(--accent)']]) {
         gradient.append(svg('stop', { offset, 'stop-color': color }));
     }
     defs.append(gradient);

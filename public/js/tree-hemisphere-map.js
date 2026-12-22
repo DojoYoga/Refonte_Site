@@ -74,15 +74,15 @@ function traceRoute({ route }) {
 
 export function createHemisphereMap(svg, { onTurn, onSelect }) {
     const sector = svgElement('path', {
-        class: 'hemisphere-map-sector', fill: 'var(--accent-ice)', 'fill-opacity': 0.16,
-        stroke: 'var(--accent-ice)', 'stroke-width': 0.9, 'stroke-opacity': 0.9, 'pointer-events': 'none',
+        class: 'hemisphere-map-sector', fill: 'var(--accent)', 'fill-opacity': 0.16,
+        stroke: 'var(--accent)', 'stroke-width': 0.9, 'stroke-opacity': 0.9, 'pointer-events': 'none',
     });
     const branches = svgElement('path', {
-        fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.35, 'stroke-linecap': 'round',
+        fill: 'none', stroke: 'var(--accent-secondary)', 'stroke-width': 1.35, 'stroke-linecap': 'round',
         'stroke-linejoin': 'round', 'pointer-events': 'none',
     });
     const viewPoint = svgElement('circle', {
-        class: 'hemisphere-map-viewpoint', r: 4.4, fill: 'var(--surface-night)', stroke: 'var(--accent-ice)',
+        class: 'hemisphere-map-viewpoint', r: 4.4, fill: 'var(--surface-night)', stroke: 'var(--accent)',
         'stroke-width': 1.2, 'pointer-events': 'none',
     });
     const markers = svgElement('g', { class: 'hemisphere-map-nodes' });
@@ -127,7 +127,7 @@ export function createHemisphereMap(svg, { onTurn, onSelect }) {
             const active = node === selected;
             marker.setAttribute('aria-pressed', String(active));
             dot.setAttribute('r', active ? 5 : 3.2);
-            dot.setAttribute('fill', active ? 'var(--accent-ice)' : 'var(--text-color)');
+            dot.setAttribute('fill', active ? 'var(--accent)' : 'var(--text-color)');
             dot.setAttribute('stroke-width', active ? 1.7 : 0.9);
         }
     }

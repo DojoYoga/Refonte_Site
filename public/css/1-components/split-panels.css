@@ -32,22 +32,17 @@
 .split-side:hover { flex: 1.4; }
 
 .side-solo, .side-diagnostic {
-    --panel-accent: var(--accent-ice);
-    background: radial-gradient(ellipse at 12% 100%, #133d59, transparent 75%), var(--surface);
+    --panel-accent: var(--accent-secondary);
+    background: radial-gradient(ellipse at 12% 100%,
+        color-mix(in srgb, var(--panel-accent) 15%, transparent), transparent 75%),
+        rgb(0 0 0 / 35%);
 }
 
 .side-couple, .side-methode {
-    --panel-accent: #d3baff;
-    background: radial-gradient(ellipse at 88% 100%, #412862, transparent 75%), var(--surface-violet);
-}
-
-.couple-choice .split-side::before {
-    position: absolute;
-    inset: 0;
-    content: "";
-    pointer-events: none;
-    background: var(--stars);
-    opacity: 0.6;
+    --panel-accent: var(--accent);
+    background: radial-gradient(ellipse at 88% 100%,
+        color-mix(in srgb, var(--panel-accent) 16%, transparent), transparent 75%),
+        rgb(0 0 0 / 8%);
 }
 
 .split-side p { color: var(--text-muted); }

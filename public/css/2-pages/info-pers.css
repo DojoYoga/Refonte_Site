@@ -130,6 +130,8 @@
     overflow: hidden;
 }
 
+.side-couple { border-inline-start: 1px solid var(--text-color); }
+
 .split-side h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); margin: 15px 0; transition: transform 0.4s ease; }
 
 .split-side:hover h2 { transform: scale(1.05); }
@@ -199,6 +201,7 @@
     .hero-modern { padding-block: 80px; }
     .hero-split { flex-direction: column; height: auto; }
     .split-side { padding: 80px 20px; }
+    .side-couple { border-inline-start: 0; border-block-start: 1px solid var(--text-color); }
 }
 
 @media (max-width: 860px) {
